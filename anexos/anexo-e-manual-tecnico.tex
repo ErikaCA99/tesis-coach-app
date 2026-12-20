@@ -1,0 +1,486 @@
+% =====================================================================
+%  ANEXO B — Manual técnico
+% =====================================================================
+\chapter{MANUAL TÉCNICO}
+\label{anx:manual-tecnico}
+
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{30}{36}\selectfont MANUAL TÉCNICO\par}
+  \vspace{1.5cm}
+  {\Large Sistema inteligente de entrenamiento en gimnasios con realidad aumentada e inteligencia artificial\par}
+  \vspace{1cm}
+
+  \includegraphics[width=0.86\textwidth,height=12cm,keepaspectratio]
+    {figuras/manual/logo-coachapp.png}
+\end{center}
+\clearpage
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+
+Este manual reúne la información técnica del proyecto: cómo está construida,
+qué tecnologías utiliza, cómo se organizan sus datos, cómo funcionan sus
+procesos principales y cómo se instala, prueba y despliega. Está dirigido a
+quien deba mantener o ampliar el sistema.
+
+\subsection{Propósito del sistema}
+
+CoachApp es una aplicación móvil para Android que ofrece una guía estructurada
+y un seguimiento personalizado del entrenamiento en el gimnasio. Integra una
+guía de 35 máquinas con sus ejercicios, el reconocimiento de máquinas con la
+cámara y realidad aumentada, la generación de rutinas con inteligencia
+artificial, el registro de la alimentación y del IMC, y el seguimiento del
+progreso físico con reportes en PDF.
+
+\subsection{Requisitos del sistema(Hardware y Software)}
+
+\paragraph{Dispositivo del usuario.}
+\begin{itemize}
+   \item \textbf{Sistema operativo.} Version mínima de Android 7.0 o superior.
+
+  \item \textbf{Procesador.} Compatible con procesadores ARM de 32 bits y de 64 bits.
+  
+
+  \item \textbf{Memoria RAM.} Mínimo 2 GB de RAM.
+
+  \item \textbf{Almacenamiento.} Al menos 190 MB libres.
+
+  \item \textbf{Cámara y permisos.} El escáner requiere una cámara
+  trasera y permiso para utilizarla.
+
+  \item \textbf{Conexión a Internet.} Se requiere para iniciar sesión,
+  sincronizar los datos y utilizar las funciones del servidor.
+
+  \item \textbf{Realidad aumentada.} El anclaje espacial de
+  la ficha de la máquina requiere un dispositivo compatible con ARCore.
+\end{itemize}
+
+% =====================================================================
+\section{Arquitectura del sistema}
+% =====================================================================
+
+A continuación se detallará la arquitectura del proyecto que permite la comunicación
+de la aplicación con react native y firebase.
+
+\subsection{Patrón de arquitectura}
+La aplicación móvil está construida bajo una arquitectura basada en
+componentes y enrutamiento por archivos, impulsada por Expo Router. El
+proyecto aplica el principio de separación de responsabilidades siguiendo el
+patrón Modelo--Vista--Controlador, y divide el sistema en las siguientes capas
+lógicas (Tabla~\ref{tab:capas-mvc}):
+
+\begin{itemize}
+  \item \textbf{Capa de presentación y navegación:} Esta capa define las pantallas y los
+  flujos de la aplicación en tres grupos: acceso, configuración inicial y uso de la aplicación. 
+  El primer grupo reúne el inicio de sesión y
+  el registro. El segundo permite definir el objetivo, los datos físicos
+  y el tipo de rutina. El tercero incluye las pestañas Inicio, Rutinas,
+  Máquinas, Nutrición y Progreso, además del perfil y el entrenamiento
+  guiado. La navegación determina qué pantallas puede abrir el usuario
+  según el estado de su sesión y si completó su perfil.
+
+  \item \textbf{Capa de estado global:} Esta capa utiliza Zustand para 
+  gestionar la información que utilizan varias pantallas, como la sesión activa, el borrador
+  de la configuración inicial y los avisos emergentes. Los datos de
+  la sesión y del borrador se conservan en AsyncStorage y se validan
+  con Zod al recuperarlos. La aplicación también escucha los cambios
+  de la sesión y del perfil en Firestore para mantener actualizada
+  la información en pantalla.
+
+  \item \textbf{Capa de lógica de negocio (controladores):} En esta capa los controladores coordinan las
+  operaciones de autenticación, máquinas, rutinas, entrenamientos,
+  nutrición, progreso, reportes y consulta de ejercicios de wger.
+  Las reglas que pueden ejecutarse de forma independiente, como
+  el cálculo del IMC, la generación de rutinas y el cálculo de metas
+  nutricionales, se reúnen en funciones que pueden reutilizarse
+  en distintos módulos.
+
+  \item \textbf{Capa de modelo:} Esta capa define cómo se
+  representan los datos de la aplicación y utiliza Zod para comprobar
+  que tengan la estructura esperada. Los repositorios concentran las
+  operaciones de consulta y guardado en Firestore, así como el acceso
+  a las fuentes de datos externas.
+
+  \item \textbf{Capa de servicios e integraciones:} En esta
+  capa los servicios centralizan
+  la comunicación con Firebase, incluida la base de datos, el
+  almacenamiento, las funciones del servidor y la verificación con
+  App Check. También gestionan las consultas a USDA FoodData Central,
+  wger y ExerciseDB, la generación de reportes en PDF, el
+  reconocimiento de máquinas y la planificación de rutinas con
+  TensorFlow Lite.
+
+  \item \textbf{Capa de interfaz reutilizable:} En esta
+  capa las pantallas
+  comparten elementos como botones, campos de formulario y de búsqueda,
+  paneles desplegables desde la parte inferior, selectores de opciones,
+  barras de progreso, indicadores de carga y avisos. Los componentes
+  específicos se agrupan por función, como máquinas, rutinas, nutrición
+  y progreso físico.
+
+  \item \textbf{Capa de servidor:} En esta capa las funciones de Cloud
+  Functions se encargan de la búsqueda de alimentos, el guardado
+  de rutinas y el reconocimiento de máquinas. Estas operaciones se
+  procesan en el servidor cuando requieren proteger claves de acceso
+  o validar los datos recibidos.
+\end{itemize}
+
+\subsection{Arquitectura de red}
+
+El sistema sigue un modelo cliente--servidor sin un servidor propio. La aplicación se comunica directamente con
+Firebase Authentication, Cloud Firestore y Cloud Storage mediante el SDK de
+Firebase, y consulta la API pública de wger para los ejercicios. Las
+operaciones que requieren una clave secreta o una validación en el servidor se
+realizan con tres funciones \emph{callable} de Cloud Functions:
+
+\begin{itemize}
+  \item \archivo{buscarAlimentos}: Consulta USDA FoodData Central.
+  \item \archivo{guardarRutina}: Valida y guarda las rutinas.
+  \item \archivo{reconocerMaquina}: Consulta el detector de máquinas publicado
+  en Ultralytics Platform.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/manual-tecnico/arquitectura-red.pdf}
+  \caption{Arquitectura de red de CoachApp}
+  \label{fig:arquitectura-red}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+% =====================================================================
+\section{Tecnologías y herramientas}
+% =====================================================================
+
+\subsection{Frontend (aplicación móvil)}
+
+\begin{itemize}
+  \item \textbf{React Native y TypeScript:} Framework de desarrollo de la interfaz con
+  tipado estático estricto.
+  \item \textbf{Expo y Expo Router:} herramientas de compilación y navegación
+  basada en archivos. Se utiliza un \emph{development build}, porque los
+  módulos nativos (TensorFlow Lite y ARCore) no funcionan en Expo Go.
+  \item \textbf{NativeWind:} estilos con clases de Tailwind CSS y la paleta de
+  colores de la aplicación.
+  \item \textbf{Zustand y AsyncStorage:} estado global de la aplicación y
+  conservación de la sesión en el teléfono.
+  \item \textbf{React Hook Form y Zod:} formularios y validación de datos.
+  \item \textbf{expo-camera y expo-image:} captura de fotografías e imágenes y
+  animaciones GIF del catálogo.
+  \item \textbf{react-native-chart-kit:} gráficos de progreso.
+  \item \textbf{expo-print y expo-sharing:} generación y envío del reporte en
+  PDF.
+  \item \textbf{SDK de Firebase:} conexión de la aplicación con
+  Authentication, Firestore, Storage y Cloud Functions; el inicio de sesión
+  con Google usa \archivo{google-signin}.
+  \item \textbf{TensorFlow Lite} (\archivo{react-native-fast-tflite}):
+  ejecuta en el teléfono el recomendador de rutinas y el clasificador local de
+  máquinas.
+  \item \textbf{ARCore 1.52.0:} seguimiento espacial y anclaje de la ficha,
+  integrado en el módulo nativo \archivo{CoachAR} escrito en Kotlin.
+  \item \textbf{API de wger:} ejercicios para completar las rutinas,
+  consultada directamente desde la aplicación.
+\end{itemize}
+
+\subsection{Backend (servicios en la nube)}
+
+\begin{itemize}
+  \item \textbf{Firebase Authentication:} registro e inicio de sesión con correo
+  y contraseña o con Google.
+  \item \textbf{Cloud Firestore:} base de datos NoSQL en tiempo real, protegida
+  con reglas de seguridad por usuario.
+  \item \textbf{Cloud Storage:} imágenes y animaciones del catálogo.
+  \item \textbf{Cloud Functions:} funciones del servidor escritas para
+  Node.js 22 con \archivo{firebase-functions}, \archivo{firebase-admin} y Zod,
+  y desplegadas en la región \texttt{us-central1} de Google Cloud. Las claves
+  de las APIs externas se guardan como secretos del servidor.
+  \item \textbf{Firebase App Check con Play Integrity:} verificación del origen
+  de las solicitudes a las funciones.
+  \item \textbf{Ultralytics Platform (YOLO26m):} detector de máquinas publicado
+  como \emph{endpoint} dedicado y consultado solo desde
+  \archivo{reconocerMaquina}.
+  \item \textbf{USDA FoodData Central:} composición nutricional de los
+  alimentos, consultada solo desde \archivo{buscarAlimentos}.
+  \item \textbf{WorkoutX:} animaciones GIF de los ejercicios, descargadas
+  durante la construcción del catálogo y almacenadas en Cloud Storage.
+\end{itemize}
+
+% =====================================================================
+\section{Modelo de datos}
+% =====================================================================
+
+El sistema utiliza Cloud Firestore, una base de datos que organiza la información en colecciones de documentos.
+Cada documento contiene campos y valores en una estructura similar a JSON. Los
+documentos de una misma colección pueden tener campos distintos,
+lo que facilita adaptar la estructura de los datos a medida que
+evoluciona la aplicación.
+
+Los datos personales y los registros de actividad se
+organizan bajo el documento de cada usuario. El catálogo de máquinas
+es compartido y está disponible únicamente para consulta desde la
+aplicación. La Tabla~\ref{tab:mt-colecciones} resume las colecciones
+del sistema y la sección~\ref{subsec:diccionario-datos} describe sus
+campos en detalle.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{5.6cm}|Y|L{2.2cm}|}
+  \hline
+  \rowcolor{encabezado} \encab{Ruta} & \encab{Contenido} & \encab{Detalle} \\
+  \hline
+  \archivo{usuarios/\{uid\}} & Perfil: nombre, correo, género, altura, peso,
+  edad, días disponibles, nivel, objetivo y rutina activa. &
+  Tabla~\ref{tab:dd-usuarios} \\ \hline
+  \archivo{usuarios/\{uid\}/\allowbreak rutinas/\{id\}} & Rutinas con su plan semanal,
+  tipo (IA o personalizada) y trazabilidad del modelo. &
+  Tablas~\ref{tab:dd-rutinas} y~\ref{tab:dd-plan} \\ \hline
+  \archivo{usuarios/\{uid\}/\allowbreak registrosNutricionales/\allowbreak \{id\}} & Cálculos de IMC e
+  ingestas de alimentos. & Tabla~\ref{tab:dd-nutricion} \\ \hline
+  \archivo{usuarios/\{uid\}/\allowbreak progresoFisico/\{id\}} & Registros de peso, estatura
+  e IMC. & Tabla~\ref{tab:dd-progreso} \\ \hline
+  \archivo{usuarios/\{uid\}/\allowbreak entrenamientos/\allowbreak \{AAAA-MM-DD\}} & Entrenamientos
+  completados, uno por fecha. & Tabla~\ref{tab:dd-entrenamientos} \\ \hline
+  \archivo{maquinas/\{id\}} & Catálogo de 35 máquinas: descripción, músculos,
+  guía de uso, errores, prevención, variantes y ejercicios. &
+  Tabla~\ref{tab:dd-maquinas} \\ \hline
+  \archivo{\_cuotas/\{hash\}} & Contadores de uso de las funciones; solo los
+  lee y escribe el servidor. & Anexo~\ref{anx:reglas} \\
+  \hline
+\end{tabularx}
+\caption{Colecciones de Cloud Firestore}
+\label{tab:mt-colecciones}
+\fuente{Elaboración propia.}
+\end{table}
+
+% El diccionario de datos se mantiene en un único archivo; aquí se muestra
+% como subsección del manual técnico.
+{\let\subsubsection\subsection
+ \input{capitulos/cap4/diccionario-datos}}
+
+% =====================================================================
+\section{Lógica interna y flujos principales}
+% =====================================================================
+
+\subsection{Autenticación y control de acceso}
+
+El archivo \archivo{src/app/\_layout.tsx} protege las rutas. El \emph{hook}
+\archivo{useAuthListener} observa la sesión de Firebase y
+\archivo{useProfileListener} escucha el perfil en tiempo real. Con estos datos
+se aplica la redirección:
+
+\begin{itemize}
+  \item Sin sesión: grupo \archivo{(auth)} (inicio de sesión y registro).
+  \item Con sesión, pero sin objetivo o nivel en el perfil: grupo
+  \archivo{(onboarding)}.
+  \item Con el perfil completo: grupo \archivo{(app)}.
+\end{itemize}
+
+En el primer acceso con Google se crea el perfil; en los siguientes se
+conservan los datos existentes.
+
+\subsection{Generación de rutinas}
+
+La aplicación convierte los datos del perfil del usuario en diez valores
+numéricos que el modelo de TensorFlow Lite utiliza para recomendar una
+forma de organizar los entrenamientos de la semana y un esquema de carga.
+Si la confianza de la recomendación es inferior a 0,6, si el modelo no
+está disponible o si ocurre un error al ejecutarlo, la aplicación toma
+ambas decisiones mediante reglas predefinidas.
+
+En ambos casos, la aplicación sigue el mismo procedimiento para construir
+el plan, completarlo con ejercicios de wger y guardarlo a través del
+servidor. El registro indica si la recomendación provino del modelo o de
+las reglas y, cuando corresponde, incluye la versión del modelo y su
+nivel de confianza.
+
+\subsection{Reconocimiento de máquinas}
+
+\begin{enumerate}
+  \item El escáner toma una fotografía cuando el usuario presiona
+  \emph{Identificar máquina}.
+  \item Con el reconocimiento en la nube activo
+  (\archivo{EXPO\_PUBLIC\_\allowbreak RECONOCIMIENTO\_\allowbreak NUBE}), la
+  imagen se reduce a 640 píxeles en su lado mayor y se envía a
+  \archivo{reconocerMaquina}, que devuelve hasta tres candidatas con su
+  confianza y su caja.
+  \item Si el servicio no responde, se usa el clasificador local: la imagen se
+  recorta al cuadrado central, se reduce a 224$\times$224 píxeles y se
+  clasifica en el teléfono.
+  \item Con una confianza de al menos 0,8 la máquina se acepta; por debajo, el
+  usuario confirma la sugerencia o la elige de la lista.
+\end{enumerate}
+
+\subsection{Realidad aumentada}
+
+En los teléfonos compatibles, la vista nativa \archivo{CoachAR} crea un ancla
+temporal en la pose de la cámara al capturar. Cuando el usuario confirma una
+candidata, el centro de su caja se convierte en un rayo que se proyecta desde
+esa pose; la prueba de impacto de ARCore sobre planos, puntos o profundidad
+crea el ancla definitiva. En cada fotograma se proyectan el nombre y la
+instrucción de la máquina. Si no se encuentra una superficie, el usuario coloca
+la información con un toque. En los teléfonos sin ARCore se utiliza
+\archivo{expo-camera} con la ficha superpuesta.
+
+\subsection{Nutrición}
+
+Para buscar un alimento, \archivo{foodTranslator} traduce la consulta al
+inglés y la función \archivo{buscarAlimentos} consulta los
+registros \emph{Foundation} y \emph{SR Legacy} de USDA. La función
+\archivo{calcularPorcion} obtiene las calorías y los macronutrientes de la
+porción a partir de los valores por 100~g. Las metas diarias se calculan con
+\archivo{calcularMetasNutricionales} (ecuación de Mifflin-St Jeor, factor de
+actividad y ajuste por objetivo).
+
+\subsection{Progreso y reportes}
+
+El controlador \archivo{ProgressController} valida que el peso
+registrado esté entre 10 y 500~kg. Si el registro incluye la estatura,
+utiliza \archivo{bmiCalculator} para calcular el índice de masa corporal
+(IMC).
+
+El controlador \archivo{WorkoutsController} utiliza la fecha local
+como identificador para guardar un único registro de entrenamiento
+por día. A partir de estos registros, calcula la racha de días
+consecutivos, los días entrenados en la semana y el total acumulado.
+
+Para generar un reporte, \archivo{ReportsController} reúne los datos
+del período seleccionado por el usuario. El módulo
+\archivo{progressReport.ts} construye el documento en HTML y el servicio
+\archivo{pdfService.ts} lo convierte en PDF y abre las opciones del
+sistema para guardarlo o compartirlo.
+
+% =====================================================================
+\section{Seguridad}
+% =====================================================================
+
+La seguridad se aplica por capas, de esta manera:
+
+\begin{itemize}
+  \item \textbf{Validación en el cliente:} Los formularios se validan con Zod
+  antes de enviar los datos.
+  \item \textbf{Reglas de Cloud Firestore:} Cada usuario solo puede leer y
+  escribir sus propios documentos; los tipos y rangos de los campos se validan
+  en las reglas; el catálogo es de solo lectura; la creación directa de
+  rutinas está denegada.
+  \item \textbf{Reglas de Cloud Storage:} La lectura del catálogo para usuarios
+  autenticados; las escrituras desde la aplicación están denegadas.
+  \item \textbf{Funciones del servidor:} Estas exigen autenticación no anónima y App
+  Check, guardan las claves de USDA y Ultralytics como secretos y limitan la
+  frecuencia de uso por usuario (Tabla~\ref{tab:funciones-servidor}).
+\end{itemize}
+
+\section{Reglas de Cloud Firestore}
+
+{\renewcommand{\baselinestretch}{0.95}\lstinputlisting[language=FirestoreRules, basicstyle=\ttfamily\tiny, caption={Archivo \texttt{firestore.rules}}, label={lst:firestore-rules}]{anexos/codigo/firestore.rules}}
+
+\section{Reglas de Cloud Storage}
+
+\lstinputlisting[language=FirestoreRules, basicstyle=\ttfamily\tiny, caption={Archivo \texttt{storage.rules}}, label={lst:storage-rules}]{anexos/codigo/storage.rules}
+
+% =====================================================================
+\section{Pruebas y calidad del código}
+% =====================================================================
+
+Las verificaciones del proyecto comprueban los tipos y el formato del
+código, detectan errores comunes y evalúan el comportamiento de la
+aplicación. Las pruebas unitarias cubren las reglas de negocio, mientras
+que las pruebas del servidor verifican la validación de los datos y los
+controles de acceso. La Tabla~\ref{tab:mt-comandos-prueba} indica cómo
+ejecutar cada verificación y qué aspecto del proyecto comprueba.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{4.6cm}|Y|}
+\hline
+\rowcolor{encabezado} \encab{Comando} & \encab{Propósito} \\
+\hline
+\archivo{npx tsc --noEmit} & Comprueba los tipos de todo el proyecto. \\ \hline
+\archivo{npx eslint .} & Detecta errores y malas prácticas. \\ \hline
+\archivo{npx prettier --check .} & Verifica el formato del código. \\ \hline
+\archivo{npm test} & Ejecuta las pruebas unitarias de Jest. \\ \hline
+\archivo{npm run test:security} & Prueba las reglas y las funciones con el
+emulador de Firebase. \\ \hline
+\archivo{npm run test:backend} & Prueba los esquemas de las funciones del
+servidor. \\
+\hline
+\end{tabularx}
+\caption{Comandos de verificación del proyecto}
+\label{tab:mt-comandos-prueba}
+\fuente{Elaboración propia.}
+\end{table}
+
+El flujo de integración continua \archivo{.github/workflows/backend-security.yml}
+ejecuta en GitHub las pruebas de seguridad del servidor.
+
+% =====================================================================
+\section{Instalación, despliegue y mantenimiento}
+% =====================================================================
+
+\subsection{Configuración del entorno local}
+
+\begin{enumerate}
+  \item Clonar el repositorio y ejecutar \archivo{npm install} en la raíz.
+  \item Crear el archivo \archivo{.env} a partir de \archivo{.env.example} con
+  las variables \archivo{EXPO\_PUBLIC\_FIREBASE\_*} del proyecto de Firebase,
+  la configuración de Google Sign-In y
+  \archivo{EXPO\_PUBLIC\_\allowbreak RECONOCIMIENTO\_\allowbreak NUBE}. El
+  archivo no se versiona.
+  \item Instalar las dependencias de las funciones con \archivo{npm install}
+  en \archivo{functions/}.
+  \item Conectar un teléfono Android con depuración USB y compilar el
+  \emph{development build} con \archivo{npx expo run:android}.
+  \item En adelante, iniciar el servidor de desarrollo con
+  \archivo{npx expo start}; si se modifican las variables de entorno, usar
+  \archivo{npx expo start -c} para limpiar la caché.
+\end{enumerate}
+
+\subsection{Despliegue del servidor}
+
+Las reglas y las funciones se publican con Firebase CLI:
+
+\begin{itemize}
+  \item \archivo{firebase deploy --only firestore:rules,storage}
+  \item \archivo{firebase deploy --only functions}
+\end{itemize}
+
+Las claves de USDA y Ultralytics se registran como secretos con
+\archivo{firebase functions:secrets:set}, y la dirección del detector se define
+en \archivo{functions/.env}, que tampoco se versiona. Para que las
+solicitudes del \emph{development build} pasen App Check, se debe registrar su
+\emph{token} de depuración en la consola de Firebase.
+
+\subsection{Compilación de la aplicación}
+
+El archivo \archivo{eas.json} define tres perfiles de EAS Build:
+
+\begin{itemize}
+  \item \emph{development}: \emph{development build} para pruebas.
+  \item \emph{preview}: APK para distribución interna y pruebas con
+  usuarios.
+  \item \emph{production}: versión final para su publicación.
+\end{itemize}
+
+El APK se genera con \archivo{eas build -p android --profile preview}; al
+terminar, EAS entrega el enlace de descarga del archivo.
+
+\subsection{Mantenimiento de los modelos}
+
+\begin{itemize}
+  \item \textbf{Recomendador de rutinas:} se reentrena con
+  \archivo{ml/train\_routine\_model.py}. Si cambian las reglas de
+  \archivo{decidirClases}, se debe regenerar el conjunto sintético y
+  reentrenar, porque el orden de las clases y de las características es parte
+  del contrato con la aplicación. El nuevo archivo \texttt{.tflite} se copia en
+  \archivo{assets/models/} y se actualiza su versión.
+  \item \textbf{Detector en la nube:} se entrena y publica en Ultralytics
+  Platform; si cambian las clases, se actualiza su correspondencia con los
+  identificadores de \archivo{maquinas/\{id\}} en \archivo{reconocerMaquina}.
+  \item \textbf{Catálogo:} los documentos de \archivo{maquinas/} y sus imágenes
+  en Storage se actualizan desde la consola o con los \emph{scripts} del
+  repositorio; la aplicación valida cada documento con Zod y descarta los que no
+  cumplen el esquema.
+\end{itemize}

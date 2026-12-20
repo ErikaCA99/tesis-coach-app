@@ -1,0 +1,229 @@
+\chapter{MANUAL DE INSTALACIÓN}
+\label{chap:manual-instalacion}
+
+Esta guía describe cómo instalar la aplicación en un teléfono Android y
+cómo preparar el entorno de desarrollo, desplegar el servidor y generar el APK.
+
+\section{Requisitos}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|>{\bfseries}p{3.6cm}|p{10.4cm}|}
+        \hline
+        Sistema operativo & Android 7.0 o superior. \\[2pt]
+        \hline
+        Procesador & ARM de 32 o 64 bits. \\[2pt]
+        \hline
+        Memoria RAM & Mínimo 2 GB. \\[2pt]
+        \hline
+        Almacenamiento & Al menos 190 MB libres. \\[2pt]
+        \hline
+        Cámara & Cámara trasera y permiso para usarla (escáner de máquinas). \\[2pt]
+        \hline
+        Internet & Necesario para iniciar sesión, sincronizar datos y usar las
+                   funciones del servidor. \\[2pt]
+        \hline
+        Realidad aumentada & El anclaje de la ficha en el entorno requiere un dispositivo
+                             compatible con ARCore; en los demás se usa la cámara
+                             convencional con la información superpuesta. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% Dos capturas por fila: \capturasdos{arch1}{pie1}{etq1}{arch2}{pie2}{etq2}
+\newcommand{\capturasdos}[6]{%
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.48\linewidth}
+            \centering
+            \includegraphics[
+                width=\linewidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{figuras/capturas/#1}
+            \caption{#2}
+            \label{#3}
+            \fuente{Elaboración propia.}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.48\linewidth}
+            \centering
+            \includegraphics[
+                width=\linewidth,
+                height=0.36\textheight,
+                keepaspectratio
+            ]{figuras/capturas/#4}
+            \caption{#5}
+            \label{#6}
+            \fuente{Elaboración propia.}
+        \end{minipage}
+    \end{figure}%
+}
+
+\section{Instalación para el usuario (APK)}
+
+\begin{enumerate}
+    \item Descargar el archivo APK desde el enlace que entrega EAS Build al generar la
+          versión de distribución interna (perfil \texttt{preview}), o recibirlo
+          directamente del desarrollador.
+
+    \item En el teléfono, permitir la instalación de aplicaciones de orígenes
+          desconocidos para la aplicación desde la que se abre el APK (por ejemplo, el
+          navegador o el administrador de archivos). La ruta exacta del ajuste varía
+          según la marca y la versión de Android.
+
+    \item Abrir el archivo APK y pulsar \textbf{Instalar}.
+
+          \capturasdos
+              {instalar-apk}
+              {Descargamos el APK y lo abrimos.}
+              {fig:apk-descarga}
+              {instalar-apk-5}
+              {Presionar el botón \textbf{Instalar}.}
+              {fig:apk-pulsar-instalar}
+
+          \capturasdos
+              {instalar-apk-2}
+              {Conceder el permiso para instalar aplicaciones de origen desconocido.}
+              {fig:apk-permiso-instalacion}
+              {instalar-apk-5}
+              {Volver a presionar el botón \textbf{Instalar}.}
+              {fig:apk-volver-a-instalar}
+
+    \item Esperar a que termine la instalación, abrir CoachApp y conceder el permiso
+          de cámara cuando se solicite.
+
+          \capturasdos
+              {instalar-apk-3}
+              {La aplicación procederá a instalarse.}
+              {fig:apk-instalacion-en-curso}
+              {instalar-apk-4}
+              {Abrir la aplicación.}
+              {fig:apk-abrir-coachapp}
+
+    \item Registrarse con correo y contraseña (mínimo seis caracteres) o iniciar sesión
+          con Google.
+
+    \item Completar la configuración inicial en tres pasos: objetivo y nivel, datos
+          físicos y tipo de rutina.
+
+    \item Verificar el funcionamiento: abrir el catálogo de máquinas y escanear una
+          máquina con la cámara.
+\end{enumerate}
+
+
+\section{Instalación para desarrollo}
+\subsection{Herramientas necesarias}
+Node.js (las funciones del servidor usan Node.js 22), npm, Git, Android SDK con un
+teléfono Android con depuración USB, Firebase CLI y una cuenta de Expo para EAS
+Build.
+
+\newcommand{\capturaterminal}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[
+            width=0.95\linewidth,
+            height=0.18\textheight,
+            keepaspectratio
+        ]{figuras/capturas/#1}
+        \caption{#2}
+        \label{#3}
+        \fuente{Elaboración propia.}
+    \end{figure}%
+}
+
+\subsection{Configuración del entorno local}
+\begin{enumerate}
+    \item Clonar el repositorio e instalar las dependencias de la raíz:
+\begin{verbatim}
+git clone https://github.com/ErikaCA99/CoachAppProject.git
+\end{verbatim}
+ \capturaterminal{Clonar-repo}{Clonar repositorio del proyecto}{fig:entorno-clonar-repo}
+
+\begin{verbatim}
+cd CoachAppProject
+\end{verbatim}
+\capturaterminal{cd-carpeta}{Ingresar a la carpeta del proyecto}{fig:entorno-cd-carpeta}
+
+\begin{verbatim}
+npm install
+\end{verbatim}
+    \capturaterminal{npm-install}{Instalar dependecias del proyecto}{fig:entorno-npm-install}
+
+    \item Crear el archivo \texttt{.env} a partir de \texttt{.env.example} con las
+          variables \texttt{EXPO\_PUBLIC\_FIREBASE\_*} del proyecto de Firebase, la
+          configuración de Google Sign-In y \texttt{EXPO\_PUBLIC\_RECONOCIMIENTO\_NUBE}.
+          Este archivo no se versiona.
+
+    \item Instalar las dependencias de las funciones del servidor:
+\begin{verbatim}
+cd functions
+npm install
+cd ..
+\end{verbatim}
+
+    \item Conectar el teléfono con depuración USB y compilar el \textit{development
+          build} (los módulos nativos de TensorFlow Lite y ARCore no funcionan en
+          Expo Go):
+\begin{verbatim}
+npx expo run:android
+\end{verbatim}
+
+    \item En adelante, iniciar el servidor de desarrollo:
+\begin{verbatim}
+npx expo start
+npx expo start -c   # si cambiaron las variables de entorno (limpia la caché)
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Despliegue del servidor}
+Publicar las reglas de seguridad y las funciones con Firebase CLI:
+\begin{verbatim}
+firebase deploy --only firestore:rules,storage
+firebase deploy --only functions
+\end{verbatim}
+Registrar las claves de USDA y de Ultralytics como secretos del servidor:
+\begin{verbatim}
+firebase functions:secrets:set <NOMBRE_DEL_SECRETO>
+\end{verbatim}
+La dirección del detector se define en \texttt{functions/.env}, que tampoco se
+versiona. Para que las solicitudes del \textit{development build} pasen App Check,
+se debe registrar su token de depuración en la consola de Firebase.
+
+\subsection{Generación del APK}
+El archivo \texttt{eas.json} define tres perfiles de EAS Build: \texttt{development}
+(pruebas), \texttt{preview} (APK para distribución interna) y \texttt{production}
+(versión final). Para generar el APK de distribución interna:
+\begin{verbatim}
+eas build -p android --profile preview
+\end{verbatim}
+Al terminar, EAS entrega el enlace de descarga del archivo.
+
+Link al APK: https://expo.dev/accounts/erikaca4/projects/cocha-app/builds/39b8081a-97de-4bd2-89a1-c05aa348fb05
+
+\section{Verificación de la instalación}
+\begin{tabular}{@{}>{\ttfamily}p{5.2cm} p{9cm}@{}}
+  npx tsc --noEmit        & Comprueba los tipos de todo el proyecto. \\[2pt]
+  npx eslint .            & Detecta errores y malas prácticas. \\[2pt]
+  npx prettier --check .  & Verifica el formato del código. \\[2pt]
+  npm test                & Ejecuta las pruebas unitarias de Jest. \\[2pt]
+  npm run test:security   & Prueba las reglas y las funciones con el emulador de Firebase. \\[2pt]
+  npm run test:backend    & Prueba los esquemas de las funciones del servidor. \\
+\end{tabular}
+
+\section{Solución de problemas frecuentes}
+\begin{itemize}
+  \item \textbf{La aplicación no abre en Expo Go:} es esperado; se requiere el
+        \textit{development build} (\texttt{npx expo run:android}).
+  \item \textbf{Los cambios en \texttt{.env} no se reflejan:} reiniciar con
+        \texttt{npx expo start -c}.
+  \item \textbf{Las funciones del servidor rechazan las solicitudes del
+        \textit{development build}:} registrar su token de depuración de App Check
+        en la consola de Firebase.
+  \item \textbf{No se puede iniciar sesión ni buscar alimentos:} comprobar la
+        conexión a Internet; estas funciones la requieren.
+  \item \textbf{El escáner no ancla la ficha en el entorno:} el teléfono no es
+        compatible con ARCore; se usa la cámara convencional con la información
+        superpuesta.
+  \item \textbf{El escáner no abre la cámara:} verificar que el permiso de cámara
+        esté concedido; si está denegado, se ofrece el catálogo manual.
+\end{itemize}

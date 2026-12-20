@@ -1,0 +1,568 @@
+% =====================================================================
+%  ANEXO A — Manual de usuario
+%  Cada pantalla se muestra con sus elementos marcados con un número
+%  (recuadro rojo) y la explicación de cada número debajo de la imagen.
+% =====================================================================
+% ---------------------------------------------------------------------
+\clearpage
+\thispagestyle{plain}
+
+% Numeración como anexo (A) sin el título estándar de \chapter, para
+% conservar la portada propia del manual.
+\refstepcounter{chapter}
+\phantomsection
+\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}MANUAL DE USUARIO}
+\label{anx:manual-usuario}
+
+\noindent{\small\bfseries Anexo \thechapter: Manual de usuario\par}
+
+\vspace{1.5cm}
+
+\begin{center}
+  {\fontsize{30}{36}\selectfont MANUAL DE USUARIO\par}
+
+  \vspace{1.5cm}
+
+  {\Large Sistema inteligente de entrenamiento en gimnasios con realidad aumentada e inteligencia artificial\par}
+
+  \vspace{1cm}
+
+  \includegraphics[width=0.86\textwidth,height=12cm,keepaspectratio]
+    {figuras/manual/logo-coachapp.png}
+\end{center}
+
+\clearpage
+
+% =====================================================================
+\section{Inicio de sesión y registro}
+% =====================================================================
+
+\subsection{Inicio de sesión}
+Para iniciar sesión, presionar el botón \emph{Empezar} que se muestra en la pantalla
+de bienvenida. Si el usuario tiene una cuenta, puede ingresar con su correo
+y contraseña o con su cuenta de Google.
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{login}{0.43\textheight}{%
+    0.05/0.225/0.95/0.29/1,
+    0.05/0.32/0.95/0.41/2,
+    0.05/0.43/0.95/0.525/3,
+    0.05/0.60/0.95/0.68/4,
+    0.05/0.745/0.95/0.815/5}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{inicio-de-sesion-2}{0.43\textheight}{%
+  0.08/0.23/0.91/0.985/6}
+\end{minipage}
+\par
+
+\begin{marcas}
+  \item Pestañas para elegir entre \emph{Iniciar sesión} y \emph{Registrarse}.
+  \item Campo para escribir el correo electrónico de la cuenta.
+  \item Campo para escribir la contraseña; el icono del ojo la muestra u
+  oculta.
+  \item Botón \emph{Iniciar sesión}: valida los datos e ingresa a la
+  aplicación.
+  \item Botón \emph{Continuar con Google}: abre la lista de cuentas de Google
+  del teléfono; al elegir una, se ingresa sin escribir contraseña. Si es la
+  primera vez, la cuenta se crea automáticamente.
+\end{marcas}
+
+\subsection{Registro de una cuenta nueva}
+
+Para crear una cuenta nueva, presione el botón \emph{Empezar} en la pantalla
+de bienvenida y seleccione la pestaña \emph{Registrarse}. Ingrese su
+nombre y apellido, su correo electrónico y una contraseña de al menos
+seis caracteres. Escriba nuevamente la contraseña para confirmarla
+y presione \emph{Continuar} para crear la cuenta e iniciar la
+configuración de su perfil.
+
+\capturamanual{registro}{0.5\textheight}{%
+  0.05/0.315/0.97/0.405/1,
+  0.05/0.43/0.97/0.52/2,
+  0.05/0.545/0.97/0.635/3,
+  0.05/0.655/0.97/0.865/4,
+  0.05/0.875/0.97/0.955/5}
+
+\begin{marcas}
+  \item Ingresar nombre del usuario.
+  \item Ingresar apellido del usuario.
+  \item Ingresar correo electrónico con el que se iniciará sesión.
+  \item Ingresar una contraseña de al menos seis caracteres y su confirmación; ambas deben
+  coincidir.
+  \item Botón \emph{Continuar}: crea la cuenta y abre la configuración
+  inicial. Si algún dato no es válido, se muestra un mensaje debajo del
+  campo.
+\end{marcas}
+
+% =====================================================================
+\section{Configuración inicial}
+% =====================================================================
+
+La primera vez que se ingresa, la aplicación pide tres datos para preparar la
+rutina. El indicador de la parte superior muestra el paso actual (1 de 3, 2 de
+3 o 3 de 3) y la flecha permite volver al paso anterior.
+
+\subsection{Paso 1: objetivo y nivel}
+
+\capturamanual{onboarding-objetivo}{0.5\textheight}{%
+  0.03/0.295/0.97/0.475/1,
+  0.03/0.545/0.97/0.9/2,
+  0.03/0.905/0.97/0.985/3}
+
+\begin{marcas}
+  \item Muestra los objetivos de entrenamiento con las opciones: perder peso, ganar masa muscular,
+  mantenimiento o resistencia.
+  \item Muestra el nivel de experiencia: principiante, intermedio o avanzado. Cada
+  opción explica a quién corresponde.
+  \item Botón \emph{Siguiente}: pasa al paso 2.
+\end{marcas}
+
+\subsection{Paso 2: datos físicos}
+
+\capturamanual{onboarding-datos}{0.5\textheight}{%
+  0.03/0.29/0.97/0.355/1,
+  0.03/0.4/0.97/0.47/2,
+  0.03/0.515/0.97/0.58/3,
+  0.03/0.68/0.97/0.755/4,
+  0.03/0.905/0.97/0.985/5}
+
+\begin{marcas}
+  \item Muestra seleccionar el género, con las opciones Femenino y Masculino.
+  \item Edad en años.
+  \item Altura en centímetros y peso en kilogramos.
+  \item Días por semana que el usuario puede entrenar (de 2 a 6 días).
+  \item Botón \emph{Siguiente}: valida los datos y pasa al paso 3. Si un valor
+  está fuera de rango, se muestra un mensaje.
+\end{marcas}
+
+\subsection{Paso 3: tipo de rutina}
+
+\capturamanual{onboarding-rutinas}{0.5\textheight}{%
+  0.03/0.32/0.97/0.55/1,
+  0.03/0.57/0.97/0.795/2,
+  0.25/0.925/0.75/0.98/3}
+
+\begin{marcas}
+  \item \emph{Generar con IA}: la aplicación crea una rutina a partir del
+  objetivo, el nivel y los datos físicos (opción recomendada).
+  \item \emph{Crear personalizada}: abre el planificador para armar la rutina
+  manualmente.
+  \item \emph{Saltar por ahora}: entra a la aplicación sin rutina; se puede
+  crear después desde la sección \emph{Rutinas}.
+\end{marcas}
+
+% =====================================================================
+\section{Pantalla de inicio}
+% =====================================================================
+
+La pantalla de inicio resume el entrenamiento del día y de la semana. La barra
+inferior, presente en todas las secciones, permite moverse entre
+\emph{Inicio}, \emph{Rutinas}, \emph{Máquinas}, \emph{Nutrición} y
+\emph{Progreso}.
+
+\capturamanual{inicio}{0.5\textheight}{%
+  0.69/0.025/0.82/0.09/1,
+  0.04/0.115/0.96/0.325/2,
+  0.04/0.345/0.96/0.5/3,
+  0.04/0.525/0.96/0.655/4,
+  0.0/0.94/1.0/0.999/5}
+
+\begin{marcas}
+  \item Acceso al perfil del usuario.
+  \item Tarjeta \emph{Hoy}: muestra el día de la rutina activa, su enfoque y
+  el número de ejercicios. \emph{Empezar} inicia el entrenamiento y
+  \emph{Ver detalles} muestra los ejercicios.
+  \item \emph{Esta semana}: racha de días entrenados y días completados de la
+  semana.
+  \item \emph{Escanear máquina}: abre el escáner para identificar una máquina
+  con la cámara.
+  \item Barra de navegación entre las secciones de la aplicación.
+\end{marcas}
+
+% =====================================================================
+\section{Guía de máquinas}
+% =====================================================================
+
+\subsection{Catálogo de máquinas}
+
+\capturamanual{maquinas-catalogo}{0.5\textheight}{%
+  0.63/0.012/0.78/0.088/1,
+  0.04/0.13/0.96/0.198/2,
+  0.04/0.203/0.66/0.262/3,
+  0.67/0.203/0.96/0.262/4,
+  0.04/0.275/0.49/0.59/5}
+
+\begin{marcas}
+  \item Botón del escáner de máquinas.
+  \item Buscador: encuentra una máquina por su nombre o por el músculo que
+  trabaja, sin necesidad de escribir tildes.
+  \item Accesos rápidos por grupo muscular (Todos, Pecho, Espalda, entre
+  otros).
+  \item Botón \emph{Filtros}: combina el grupo muscular con el tipo de equipo.
+  \item Tarjeta de una máquina con su fotografía, nombre y grupo muscular; al
+  tocarla se abre su ficha.
+\end{marcas}
+
+\subsection{Ficha de una máquina}
+
+\capturamanual{maquinas-ficha}{0.5\textheight}{%
+  0.02/0.008/0.14/0.062/1,
+  0.03/0.22/0.97/0.33/2,
+  0.03/0.34/0.97/0.47/3,
+  0.03/0.485/0.97/0.552/4,
+  0.03/0.575/0.97/0.84/5,
+  0.03/0.853/0.18/0.927/6,
+  0.2/0.853/0.97/0.927/7}
+
+\begin{marcas}
+  \item Volver al catálogo.
+  \item Grupo muscular y nombre de la máquina.
+  \item Músculos que trabaja la máquina; el principal se marca con una
+  estrella.
+  \item Pestañas de la guía: \emph{Uso} (pasos para utilizarla),
+  \emph{Errores} (errores comunes) y \emph{Prevención} (pautas de seguridad).
+  \item \emph{Ejercicios que puedes hacer}: cada ejercicio con su músculo
+  objetivo, su dificultad y las imágenes del inicio y el final del
+  movimiento. \emph{Ver animación y pasos} reproduce la demostración. Más
+  abajo se muestran las variantes comerciales de la máquina.
+  \item Botón de cámara: abre el escáner con esta máquina.
+  \item \emph{Añadir a mi rutina}: agrega uno de los ejercicios a un día de la
+  rutina activa.
+\end{marcas}
+
+% =====================================================================
+\section{Escáner de máquinas}
+% =====================================================================
+
+El escáner identifica una máquina a partir de una fotografía. Para usarlo, se
+apunta la cámara a la máquina, se encuadra dentro del marco y se presiona
+\emph{Identificar máquina}. Si la aplicación está segura del resultado, la
+máquina queda confirmada; si no, propone una sugerencia o permite elegirla de
+una lista con buscador. En los teléfonos compatibles con ARCore, el nombre y la
+instrucción de la máquina quedan fijados junto a ella aunque se mueva la
+cámara.
+
+\capturamanual{escaneo-maquina}{0.5\textheight}{%
+  0.02/0.004/0.16/0.06/1,
+  0.15/0.068/0.71/0.142/2,
+  0.72/0.075/0.85/0.138/3,
+  0.03/0.345/0.97/0.42/4,
+  0.03/0.433/0.97/0.785/5,
+  0.07/0.793/0.49/0.857/6,
+  0.51/0.793/0.93/0.857/7}
+
+\begin{marcas}
+  \item Volver a la pantalla anterior.
+  \item Máquina confirmada.
+  \item Recolocar la información en otro punto de la imagen.
+  \item Indicación para el usuario; por ejemplo, tocar una superficie junto a
+  la máquina cuando la aplicación no encuentra una.
+  \item Ficha resumida de la máquina con sus ejercicios y su dificultad.
+  \item \emph{Ver detalles}: abre la ficha completa de la máquina.
+  \item \emph{Escanear otra}: reinicia el escáner para identificar otra
+  máquina.
+\end{marcas}
+
+\paragraph{Recomendaciones.} Tomar la fotografía con buena luz, con la máquina
+completa dentro del marco y el teléfono estable. Si el
+resultado no es correcto, elegir la máquina en la lista.
+
+% =====================================================================
+\section{Rutinas}
+% =====================================================================
+
+\subsection{Mis rutinas}
+
+\capturamanual{rutina-generada}{0.5\textheight}{%
+  0.06/0.118/0.94/0.2/1,
+  0.06/0.208/0.94/0.282/2,
+  0.06/0.3/0.94/0.355/3,
+  0.12/0.357/0.86/0.467/4}
+
+\begin{marcas}
+  \item Rutina activa con su nombre, objetivo y días por semana.
+  \item Botón para empezar el entrenamiento del día.
+  \item Día del plan; al tocarlo se expande o se contrae.
+  \item Ejercicio con sus series, repeticiones y descanso; si está asociado a
+  una máquina, al tocarlo se abre su ficha.
+\end{marcas}
+
+Al final de la lista se encuentran el botón \emph{Nueva rutina} y las rutinas
+anteriores, que pueden activarse o eliminarse.
+
+\subsection{Crear una rutina nueva}
+
+\capturamanual{rutina-nueva}{0.5\textheight}{%
+  0.6/0.472/0.96/0.518/1,
+  0.45/0.538/0.96/0.588/2,
+  0.55/0.603/0.96/0.652/3,
+  0.05/0.843/0.95/0.902/4}
+
+\begin{marcas}
+  \item \emph{Cancelar}: cierra el cuadro sin crear una rutina.
+  \item \emph{Crear personalizada}: abre el planificador.
+  \item \emph{Generar con IA}: crea un borrador a partir del perfil.
+  \item Botón \emph{Nueva rutina}, que abre este cuadro.
+\end{marcas}
+
+\subsection{Rutina generada con IA}
+
+Mientras se genera la rutina se muestra la pantalla \emph{Diseñando tu nueva
+rutina} con los parámetros aplicados; la rutina actual sigue activa hasta que
+se confirme la nueva. Luego se presenta el borrador para revisarlo.
+
+\capturamanual{rutina-con-ai}{0.5\textheight}{%
+  0.02/0.012/0.22/0.058/1,
+  0.76/0.012/0.99/0.058/2,
+  0.03/0.095/0.97/0.31/3,
+  0.03/0.33/0.99/0.397/4,
+  0.81/0.448/0.95/0.512/5,
+  0.03/0.858/0.97/0.932/6,
+  0.03/0.938/0.97/0.995/7}
+
+\begin{marcas}
+  \item \emph{Volver} a la pantalla anterior.
+  \item \emph{Descartar} el borrador.
+  \item Nombre de la rutina, días por semana y origen del borrador.
+  \item Pestañas para revisar cada día del plan.
+  \item Botón para cambiar un ejercicio por otro.
+  \item \emph{Activar como mi rutina principal}: guarda la rutina y la deja
+  activa.
+  \item \emph{Solo guardar en mis rutinas por ahora}: la guarda sin cambiar la
+  rutina activa.
+\end{marcas}
+
+\subsection{Rutina personalizada}
+
+\capturamanual{rutina-personalizada}{0.5\textheight}{%
+  0.04/0.13/0.96/0.197/1,
+  0.6/0.218/0.96/0.277/2,
+  0.04/0.293/0.23/0.352/3,
+  0.04/0.398/0.96/0.467/4,
+  0.04/0.478/0.96/0.552/5,
+  0.04/0.583/0.96/0.662/6}
+
+\begin{marcas}
+  \item Nombre de la rutina.
+  \item \emph{Agregar día}: añade un día de entrenamiento (hasta siete).
+  \item Días creados; se toca uno para editarlo.
+  \item Enfoque del día, por ejemplo, «Pecho y tríceps».
+  \item \emph{Agregar ejercicio a este día}: abre el selector de ejercicios.
+  Después de elegirlos se ajustan las series, las repeticiones y el descanso.
+  \item \emph{Guardar rutina}: valida y guarda el plan. Si falta el nombre o un
+  día no tiene ejercicios, se indica el motivo.
+\end{marcas}
+
+\subsection{Selector de ejercicios}
+
+\capturamanual{rutina-elegir-ejercicio}{0.5\textheight}{%
+  0.86/0.008/0.98/0.062/1,
+  0.04/0.07/0.96/0.132/2,
+  0.04/0.143/0.86/0.232/3,
+  0.87/0.162/0.97/0.215/4}
+
+\begin{marcas}
+  \item Cerrar el selector.
+  \item Buscador de ejercicios.
+  \item Ejercicio con su imagen, nombre y grupo muscular.
+  \item Botón verde para agregar el ejercicio al día.
+\end{marcas}
+
+% =====================================================================
+\section{Nutrición}
+% =====================================================================
+
+La sección de nutrición tiene dos vistas que se alternan con el control de la
+parte superior: \emph{Diario} y \emph{Calc. IMC}.
+
+\subsection{Diario de alimentación}
+
+\capturamanual{nutricion-diario}{0.5\textheight}{%
+  0.05/0.118/0.95/0.182/1,
+  0.05/0.21/0.95/0.47/2,
+  0.05/0.585/0.95/0.752/3,
+  0.03/0.785/0.97/0.828/4,
+  0.05/0.848/0.95/0.927/5}
+
+\begin{marcas}
+  \item Control para cambiar entre \emph{Diario} y \emph{Calc. IMC}.
+  \item \emph{Calorías del día}: calorías consumidas, calorías que quedan y
+  meta diaria, calculada con los datos físicos del perfil.
+  \item Proteínas, carbohidratos y grasas consumidos frente a su meta.
+  \item \emph{Comido hoy}: alimentos registrados en el día; cada uno puede
+  eliminarse.
+  \item \emph{Añadir alimento}: permite buscar un alimento escribiendo en
+  español e indicar la cantidad en gramos, elegir un alimento rápido o
+  ingresarlo manualmente.
+\end{marcas}
+
+\paragraph{Nota.} Las metas son estimaciones orientativas y no reemplazan la
+indicación de un nutricionista.
+
+\subsection{Calculadora de IMC}
+
+\capturamanual{nutricion-imc}{0.5\textheight}{%
+  0.05/0.118/0.95/0.182/1,
+  0.1/0.322/0.9/0.392/2,
+  0.1/0.403/0.9/0.467/3,
+  0.1/0.503/0.9/0.692/4,
+  0.3/0.703/0.7/0.757/5,
+  0.05/0.828/0.95/0.932/6}
+
+\begin{marcas}
+  \item Control para cambiar entre \emph{Diario} y \emph{Calc. IMC}.
+  \item Peso en kilogramos y altura en centímetros.
+  \item \emph{Calcular}: obtiene el IMC y lo guarda en el historial.
+  \item Resultado: valor del IMC, categoría (bajo peso, normal, sobrepeso u
+  obesidad) y un mensaje orientativo.
+  \item \emph{Limpiar campos}: reinicia el formulario.
+  \item Tabla de referencia con los rangos de cada categoría.
+\end{marcas}
+
+% =====================================================================
+\section{Progreso}
+% =====================================================================
+
+La sección de progreso tiene dos vistas: \emph{Cuerpo}, para el peso y el IMC,
+y \emph{Entrenos}, para los entrenamientos realizados.
+
+\subsection{Progreso físico}
+
+\capturamanual{progreso-peso}{0.5\textheight}{%
+  0.05/0.118/0.95/0.182/1,
+  0.05/0.21/0.95/0.352/2,
+  0.68/0.395/0.97/0.452/3,
+  0.05/0.458/0.97/0.8/4,
+  0.05/0.838/0.95/0.937/5}
+
+\begin{marcas}
+  \item Control para cambiar entre \emph{Cuerpo} y \emph{Entrenos}.
+  \item Peso actual, cambio total desde el primer registro y categoría de IMC
+  actual.
+  \item Selector de la métrica del gráfico: \emph{Peso} o \emph{IMC}.
+  \item \emph{Evolución corporal}: gráfico de los últimos ocho registros con
+  el mínimo, el promedio y el máximo.
+  \item \emph{Registrar peso}: se ingresa el peso; la altura aparece
+  precargada desde el perfil. Debajo se muestra el historial de mediciones.
+\end{marcas}
+
+\subsection{Seguimiento de entrenamientos}
+
+\capturamanual{progreso-rutinas}{0.5\textheight}{%
+  0.05/0.118/0.95/0.182/1,
+  0.05/0.21/0.95/0.422/2,
+  0.05/0.44/0.95/0.577/3,
+  0.05/0.603/0.95/0.827/4,
+  0.05/0.853/0.95/0.912/5}
+
+\begin{marcas}
+  \item Control para cambiar entre \emph{Cuerpo} y \emph{Entrenos}.
+  \item Rutina activa con su objetivo, nivel y días por semana.
+  \item Racha actual, días entrenados en la semana y total de entrenamientos
+  recientes.
+  \item \emph{Esta semana}: días de lunes a domingo con los entrenamientos
+  completados marcados y la barra de avance.
+  \item \emph{Ver mi rutina por días}: abre el plan semanal de la rutina.
+\end{marcas}
+
+\subsection{Reporte de progreso en PDF}
+
+Al final de las vistas \emph{Cuerpo} y \emph{Entrenos} se encuentra la
+tarjeta \emph{Reporte de progreso}, que genera un documento PDF personalizado.
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{progreso-entrenos}{0.43\textheight}{%
+    0.03/0.655/0.97/0.742/1,
+    0.03/0.752/0.97/0.807/2,
+    0.03/0.815/0.97/0.88/3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{descargar-reporte-progreso}{0.43\textheight}{%
+    0.04/0.475/0.96/0.575/4,
+    0.03/0.705/0.97/0.985/5}
+\end{minipage}
+\par
+
+\begin{marcas}
+  \item Tarjeta \emph{Reporte de progreso}: el documento incluye el peso, el
+  IMC, los entrenamientos y la alimentación del período elegido.
+  \item Período del reporte: \emph{7 días}, \emph{30 días}, \emph{90 días} o
+  \emph{Todo} el historial. La opción elegida se muestra resaltada.
+  \item Botón \emph{Generar PDF}: crea el documento con los datos del período
+  seleccionado.
+  \item Archivo PDF generado, listo para compartir.
+  \item Menú de compartir del teléfono: permite guardar el reporte o enviarlo
+  por la aplicación elegida (por ejemplo, WhatsApp, Gmail o Quick Share).
+\end{marcas}
+
+% =====================================================================
+\section{Perfil y cierre de sesión}
+% =====================================================================
+
+\subsection{Mi perfil}
+
+El perfil se abre con el icono de usuario de la esquina superior derecha de
+las secciones principales. La flecha de la parte superior izquierda vuelve a
+la pantalla anterior.
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{mi-perfil-1}{0.43\textheight}{%
+    0.25/0.10/0.75/0.275/1,
+    0.03/0.385/0.92/0.555/2,
+    0.03/0.585/0.92/0.695/3,
+    0.03/0.715/0.70/0.82/4,
+    0.03/0.85/0.62/0.952/5}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}
+  \capturamanual{mi-perfil-02}{0.43\textheight}{%
+    0.03/0.53/0.97/0.625/6,
+    0.03/0.64/0.97/0.735/7,
+    0.03/0.745/0.97/0.815/8,
+    0.03/0.85/0.97/0.925/9}
+\end{minipage}
+\par
+
+\begin{marcas}
+  \item Inicial, nombre y correo electrónico de la cuenta.
+  \item \emph{Objetivo}: perder peso, ganar masa muscular, mantenimiento o
+  resistencia.
+  \item \emph{Nivel de experiencia}: principiante, intermedio o avanzado.
+  \item \emph{Días disponibles por semana}: de 2 a 6 días.
+  \item \emph{Género}: masculino o femenino. Las preferencias de los puntos 2
+  a 5 se guardan solas al tocar una opción y se usan en las siguientes
+  rutinas generadas y en las metas de nutrición.
+  \item \emph{Edad} y \emph{Altura (cm)} del usuario.
+  \item \emph{Peso actual}: muestra el último peso registrado; el enlace
+  \emph{Registrar en Progreso} abre la sección de progreso para registrar uno
+  nuevo.
+  \item Botón \emph{Guardar edad y altura}: las medidas solo se guardan al
+  presionarlo.
+  \item Botón \emph{Cerrar sesión}: sale de la cuenta (ver el apartado
+  siguiente).
+\end{marcas}
+
+\subsection{Cierre de sesión}
+
+\capturamanual{cerrar-sesion}{0.5\textheight}{%
+  0.03/0.78/0.97/0.855/1,
+  0.08/0.42/0.92/0.495/2,
+  0.33/0.54/0.56/0.59/3,
+  0.58/0.54/0.90/0.59/4}
+
+\begin{marcas}
+  \item Botón \emph{Cerrar sesión} al final del perfil.
+  \item Mensaje de confirmación \emph{¿Seguro que quieres salir?}.
+  \item \emph{Cancelar}: cierra el mensaje y se mantiene la sesión.
+  \item \emph{Cerrar sesión}: sale de la cuenta y vuelve a la pantalla de
+  bienvenida.
+\end{marcas}

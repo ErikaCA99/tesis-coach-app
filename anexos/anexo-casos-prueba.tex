@@ -1,0 +1,616 @@
+% =====================================================================
+%  ANEXO E — Casos de prueba funcionales
+%  Formato por caso: Código, Nombre, Objetivo, Precondiciones, Pasos,
+%  Resultados esperados y Resultados obtenidos.
+% =====================================================================
+\chapter{CASOS DE PRUEBA FUNCIONALES}
+\label{anx:casos}
+
+% ---------------------------------------------------------------------
+% \pruebafuncional{código}{requerimiento}{nombre}{objetivo}
+%                 {precondiciones (\item ...)}{pasos (\item ...)}
+%                 {resultados esperados}{resultados obtenidos}
+% ---------------------------------------------------------------------
+\newcommand{\listapf}[1]{%
+  \begin{minipage}[t]{\linewidth}\raggedright\strut\vspace{-\baselineskip}
+  \begin{enumerate}[nosep, leftmargin=*, label=\arabic*.]
+  #1
+  \end{enumerate}\vspace{3pt}
+  \end{minipage}}
+\newcommand{\pruebafuncional}[8]{%
+  \begingroup\small
+  \begin{longtable}{|>{\bfseries}L{3.3cm}|L{\dimexpr\textwidth-3.3cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+  \hline
+  \rowcolor{encabezado} \encab{Código} & \encab{#1}\hfill\encab{#2} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{encabezado} \encab{Código} & \encab{#1 (continuación)} \\ \hline
+  \endhead
+  Nombre & #3 \\ \hline
+  Objetivo & #4 \\ \hline
+  Precondiciones & \listapf{#5} \\ \hline
+  Pasos & \listapf{#6} \\ \hline
+  Resultados esperados & #7 \\ \hline
+  Resultados obtenidos & #8 \\ \hline
+  \caption{Prueba funcional #1: #3}\label{tab:pf-#1}\\
+  \end{longtable}
+  \endgroup}
+
+Los casos de prueba se ejecutaron con la técnica de caja negra sobre el
+\emph{development build} instalado en los dispositivos de prueba descritos en
+la sección~\ref{subsec:prueba-dispositivos}: el Infinix HOT 50 Pro+ (Android 15,
+compatible con ARCore) y el Samsung Galaxy A21s (Android 12, sin ARCore). Se
+utilizó una cuenta de prueba y el catálogo de 35 máquinas cargado en Cloud
+Firestore. Cada caso indica el requerimiento funcional que verifica; los 44
+casos cubren los requerimientos RF1 a RF6 y la
+Tabla~\ref{tab:resumen-funcionales} resume su distribución por módulo.
+
+% =====================================================================
+\section{Autenticación, onboarding y perfil}
+% =====================================================================
+
+\pruebafuncional{CP-01}{RF1.1}
+{Registro de usuario con correo electrónico}
+{Verificar que una persona nueva pueda crear su cuenta con nombre, apellido,
+correo y contraseña, y que la aplicación cree su perfil en Cloud Firestore.}
+{\item Aplicación instalada y con conexión a Internet.
+ \item El correo de prueba no está registrado.}
+{\item Abrir la aplicación CoachApp.
+ \item Seleccionar la pestaña \emph{Registrarse}.
+ \item Ingresar nombre, apellido y un correo válido.
+ \item Ingresar una contraseña de seis o más caracteres y repetirla en
+ \emph{Confirmar contraseña}.
+ \item Presionar \emph{Continuar}.}
+{El sistema crea la cuenta en Firebase Authentication, crea el documento
+\texttt{usuarios/\{uid\}} y abre el \emph{onboarding}.}
+{La prueba fue exitosa: la cuenta y el perfil se crearon y se abrió el primer
+paso del \emph{onboarding}.}
+
+\pruebafuncional{CP-02}{RF1.1}
+{Validación del formulario de registro}
+{Verificar que el formulario de registro rechace datos inválidos antes de
+crear la cuenta.}
+{\item Pestaña \emph{Registrarse} abierta.}
+{\item Ingresar un correo con formato inválido y presionar \emph{Continuar}.
+ \item Corregir el correo e ingresar contraseñas distintas en los dos campos.
+ \item Ingresar una contraseña de menos de seis caracteres.
+ \item Presionar \emph{Continuar} en cada caso.}
+{En cada caso se muestra el mensaje de validación correspondiente junto al
+campo y no se crea la cuenta.}
+{La prueba fue exitosa: los tres errores se señalaron y no se registró
+ninguna cuenta.}
+
+\pruebafuncional{CP-03}{RF1.2}
+{Inicio de sesión con correo y contraseña}
+{Verificar que un usuario registrado pueda ingresar con sus credenciales y que
+una contraseña incorrecta sea rechazada.}
+{\item Cuenta de prueba registrada con correo y contraseña.
+ \item Sesión cerrada.}
+{\item Abrir la aplicación en la pestaña \emph{Iniciar sesión}.
+ \item Ingresar el correo y la contraseña correctos.
+ \item Presionar \emph{Iniciar sesión}.
+ \item Cerrar sesión desde el perfil.
+ \item Repetir el ingreso con una contraseña incorrecta.}
+{Con las credenciales correctas se abre la pantalla de inicio; con la
+contraseña incorrecta se muestra un mensaje de error y no se otorga acceso.}
+{La prueba fue exitosa: el primer intento ingresó a la aplicación y el segundo
+mostró el mensaje de error.}
+
+\pruebafuncional{CP-04}{RF1.2}
+{Inicio de sesión con Google}
+{Verificar que el usuario pueda autenticarse con su cuenta de Google y que el
+perfil se cree solo en el primer acceso.}
+{\item Cuenta de Google configurada en el dispositivo.
+ \item La cuenta no tiene perfil en CoachApp.}
+{\item En \emph{Iniciar sesión}, presionar \emph{Continuar con Google}.
+ \item Elegir la cuenta en la ventana de selección de Android.
+ \item Completar el \emph{onboarding}.
+ \item Cerrar sesión y volver a ingresar con la misma cuenta de Google.}
+{En el primer acceso se crea el perfil y se abre el \emph{onboarding}; en el
+segundo se conservan los datos registrados y se abre la pantalla de inicio.}
+{La prueba fue exitosa: el perfil se creó una sola vez y no se sobrescribió
+al volver a ingresar.}
+
+\pruebafuncional{CP-05}{RF1.3}
+{Recuperación de contraseña}
+{Verificar que el usuario pueda solicitar el restablecimiento de su
+contraseña.}
+{\item Cuenta registrada con correo y contraseña.
+ \item Acceso al buzón del correo de prueba.}
+{\item En \emph{Iniciar sesión}, presionar \emph{¿Olvidaste tu contraseña?}.
+ \item Ingresar el correo registrado y enviar la solicitud.
+ \item Revisar el buzón del correo.}
+{La aplicación confirma el envío y llega al correo el enlace de
+restablecimiento de Firebase Authentication.}
+{La prueba fue exitosa: se recibió el correo de restablecimiento.}
+
+\pruebafuncional{CP-06}{RF1.4}
+{Acceso con perfil incompleto}
+{Verificar que un usuario sin objetivo ni nivel registrados sea dirigido al
+\emph{onboarding} y no pueda abrir las pestañas de la aplicación.}
+{\item Usuario autenticado cuyo perfil no tiene objetivo ni nivel.}
+{\item Iniciar sesión con la cuenta de prueba.
+ \item Intentar volver atrás o abrir otra sección.}
+{Se muestra el paso 1 del \emph{onboarding}; las pestañas Inicio, Rutinas,
+Máquinas, Nutrición y Progreso no están disponibles.}
+{La prueba fue exitosa: la aplicación mantuvo al usuario en el
+\emph{onboarding}.}
+
+\pruebafuncional{CP-07}{RF1.4}
+{Validación de los datos físicos}
+{Verificar que el paso de datos físicos rechace valores fuera de rango.}
+{\item Usuario en el paso 2 del \emph{onboarding} (\emph{Cuéntanos sobre ti}).}
+{\item Ingresar 13 en \emph{Edad}.
+ \item Presionar \emph{Siguiente}.
+ \item Corregir la edad e ingresar 20 en \emph{Altura (cm)}.
+ \item Presionar \emph{Siguiente}.}
+{Se muestra el mensaje de rango permitido en cada campo y no se avanza al
+paso siguiente.}
+{La prueba fue exitosa: ambos valores fueron rechazados con su mensaje.}
+
+\pruebafuncional{CP-08}{RF1.4}
+{Configuración inicial completa}
+{Verificar que al completar los tres pasos del \emph{onboarding} se guarde el
+perfil y se inicie la generación de la rutina.}
+{\item Usuario autenticado en el paso 1 del \emph{onboarding}.}
+{\item Elegir un objetivo y un nivel de experiencia y presionar
+ \emph{Siguiente}.
+ \item Elegir el género e ingresar edad, altura, peso y días por semana;
+ presionar \emph{Siguiente}.
+ \item En \emph{¿Cómo quieres tu rutina?}, elegir \emph{Generar con IA}.}
+{Los datos se guardan en el perfil y se abre la generación de la rutina con
+los parámetros aplicados.}
+{La prueba fue exitosa: el perfil quedó completo y se mostró la pantalla
+\emph{Diseñando tu nueva rutina}.}
+
+\pruebafuncional{CP-09}{RF1.5}
+{Edición del perfil y cierre de sesión}
+{Verificar que el usuario pueda modificar su perfil, que los cambios persistan
+y que el cierre de sesión sea seguro.}
+{\item Usuario autenticado con perfil completo.}
+{\item Presionar el icono de perfil en el encabezado.
+ \item Cambiar el objetivo y el peso y guardar los cambios.
+ \item Salir y volver a abrir el perfil.
+ \item Presionar \emph{Cerrar sesión}.}
+{Los cambios se guardan en Cloud Firestore y se muestran al volver al
+perfil; al cerrar sesión se regresa a la pantalla de bienvenida.}
+{La prueba fue exitosa: los cambios persistieron y la sesión se cerró
+correctamente.}
+
+% =====================================================================
+\section{Guía de máquinas y ejercicios}
+% =====================================================================
+
+\pruebafuncional{CP-10}{RF2.1}
+{Visualización del catálogo de máquinas}
+{Verificar que la pestaña Máquinas muestre el catálogo completo.}
+{\item Usuario autenticado con perfil completo.
+ \item Catálogo de máquinas cargado en Cloud Firestore.}
+{\item Presionar la pestaña \emph{Máquinas} en la barra inferior.
+ \item Desplazarse por la lista hasta el final.}
+{Se muestran las 35 máquinas en cuadrícula, cada una con su fotografía,
+nombre y grupo muscular.}
+{La prueba fue exitosa: se mostraron las 35 máquinas.}
+
+\pruebafuncional{CP-11}{RF2.1}
+{Búsqueda de máquinas sin tildes}
+{Verificar que la búsqueda encuentre las máquinas sin importar las tildes ni
+las mayúsculas.}
+{\item Pestaña \emph{Máquinas} abierta.}
+{\item Escribir ``biceps'' en \emph{Buscar máquina o músculo}.
+ \item Anotar los resultados.
+ \item Borrar el texto y escribir ``bíceps''.}
+{Ambas búsquedas devuelven las mismas máquinas.}
+{La prueba fue exitosa: los resultados de las dos búsquedas coincidieron.}
+
+\pruebafuncional{CP-12}{RF2.1}
+{Filtros por grupo muscular y tipo}
+{Verificar que los filtros se combinen correctamente.}
+{\item Pestaña \emph{Máquinas} abierta.}
+{\item Elegir un grupo muscular en la fila de accesos rápidos (por ejemplo,
+ \emph{Pecho}).
+ \item Presionar \emph{Filtros} y elegir un tipo de equipo.
+ \item Aplicar los filtros.}
+{Solo se muestran las máquinas que cumplen ambos filtros.}
+{La prueba fue exitosa: la lista mostró únicamente las máquinas que
+cumplían los dos criterios.}
+
+\pruebafuncional{CP-13}{RF2.2}
+{Ficha de una máquina}
+{Verificar que la ficha muestre la información completa de uso de una
+máquina.}
+{\item Pestaña \emph{Máquinas} abierta.}
+{\item Buscar ``prensa de piernas'' y abrir su tarjeta.
+ \item Revisar la descripción y los músculos.
+ \item Revisar las pestañas \emph{Uso}, \emph{Errores} y \emph{Prevención}.}
+{Se muestran la fotografía, el grupo muscular, los músculos (el principal con
+estrella), la guía de uso, los errores comunes y las pautas de prevención.}
+{La prueba fue exitosa: la ficha mostró todas sus secciones.}
+
+\pruebafuncional{CP-14}{RF2.3}
+{Ejercicios de una máquina}
+{Verificar que cada ejercicio asociado a la máquina muestre su
+demostración.}
+{\item Ficha de una máquina abierta.}
+{\item Desplazarse hasta \emph{Ejercicios que puedes hacer}.
+ \item Revisar cada ejercicio.
+ \item Presionar \emph{Ver animación y pasos} en uno de ellos.}
+{Cada ejercicio muestra su nombre, músculo objetivo, nivel de dificultad y
+las imágenes del inicio y el final del movimiento; la animación se reproduce.}
+{La prueba fue exitosa: los ejercicios y sus animaciones se mostraron
+correctamente.}
+
+\pruebafuncional{CP-15}{RF2.2}
+{Variantes comerciales de una máquina}
+{Verificar que la ficha muestre los modelos comerciales asociados.}
+{\item Ficha de una máquina con variantes abierta.}
+{\item Desplazarse hasta la galería de variantes.
+ \item Recorrer la galería.}
+{Se muestran hasta ocho modelos comerciales de la máquina con su imagen.}
+{La prueba fue exitosa: la galería mostró las variantes de la máquina.}
+
+% =====================================================================
+\section{Escáner con superposición de información}
+% =====================================================================
+
+\pruebafuncional{CP-16}{RF2.4}
+{Permiso de cámara denegado}
+{Verificar que el escáner maneje la negación del permiso de cámara.}
+{\item Permiso de cámara no concedido a la aplicación.}
+{\item En el inicio, presionar \emph{Escanear máquina}.
+ \item En el diálogo del sistema, elegir \emph{No permitir}.}
+{Se muestra el aviso que explica para qué se necesita la cámara y no se
+activa la vista de la cámara.}
+{La prueba fue exitosa: se mostró el aviso y la cámara no se activó.}
+
+\pruebafuncional{CP-17}{RF2.4}
+{Captura y reconocimiento de una máquina}
+{Verificar que el escáner identifique una máquina y aplique el umbral de
+confianza.}
+{\item Permiso de cámara concedido.
+ \item Una máquina del catálogo frente al teléfono.}
+{\item Abrir el escáner.
+ \item Encuadrar la máquina dentro del marco.
+ \item Presionar \emph{Identificar máquina}.
+ \item Esperar el resultado del análisis.}
+{La pantalla pasa por el estado \emph{analizando}; si la confianza es de al
+menos 0,8 la máquina queda detectada, y si es menor se abre la lista con la
+sugerencia preseleccionada para confirmarla.}
+{La prueba fue exitosa: la máquina se reconoció y se mostró su ficha
+resumida.}
+
+\pruebafuncional{CP-18}{RF2.4}
+{Selección manual de una máquina}
+{Verificar que el usuario pueda elegir la máquina de la lista cuando el
+reconocimiento no está seguro.}
+{\item Escáner con la lista de selección abierta.}
+{\item Escribir el nombre de una máquina en el buscador de la lista.
+ \item Elegir la máquina.}
+{La ficha resumida (nombre, tipo, músculos y ejercicios) se superpone sobre
+la cámara.}
+{La prueba fue exitosa: la ficha de la máquina elegida se mostró sobre la
+imagen.}
+
+\pruebafuncional{CP-19}{RF2.4}
+{Escáner abierto desde una ficha}
+{Verificar el acceso al escáner desde la ficha y el reinicio del escaneo.}
+{\item Ficha de una máquina abierta.}
+{\item Presionar el botón con el icono de cámara.
+ \item Verificar la máquina mostrada.
+ \item Presionar \emph{Escanear otra}.}
+{La máquina de la ficha aparece directamente en el escáner; al presionar
+\emph{Escanear otra} se reinicia la captura.}
+{La prueba fue exitosa: el escáner abrió la máquina de la ficha y reinició el
+escaneo.}
+
+% =====================================================================
+\section{Rutinas y planificación}
+% =====================================================================
+
+\pruebafuncional{CP-20}{RF3.1}
+{Rutina generada para ganar masa (principiante)}
+{Verificar que la rutina generada cumpla las reglas para el objetivo de ganar
+masa y el nivel principiante.}
+{\item Perfil con objetivo \emph{Ganar masa muscular} y nivel
+ \emph{Principiante}.}
+{\item En \emph{Rutinas}, presionar \emph{Nueva rutina}.
+ \item Elegir \emph{Generar con IA}.
+ \item Revisar el borrador en la vista previa.}
+{Rutina de 3 días (empuje, tirón y pierna) con 4 series de 9 repeticiones y
+90~s de descanso.}
+{La prueba fue exitosa: el plan generado coincidió con las reglas.}
+
+\pruebafuncional{CP-21}{RF3.1}
+{Rutina generada para perder peso (intermedio)}
+{Verificar la rutina generada para el objetivo de perder peso y el nivel
+intermedio.}
+{\item Perfil con objetivo \emph{Perder peso} y nivel \emph{Intermedio}.}
+{\item En \emph{Rutinas}, presionar \emph{Nueva rutina}.
+ \item Elegir \emph{Generar con IA}.
+ \item Revisar los días y los parámetros del borrador.}
+{Rutina de 4 días con un día de cardio, 3 series de 15 repeticiones.}
+{La prueba fue exitosa: la rutina tuvo la estructura esperada.}
+
+\pruebafuncional{CP-22}{RF3.2}
+{Creación de una rutina personalizada}
+{Verificar que el usuario pueda crear y guardar su propia rutina.}
+{\item Usuario autenticado con perfil completo.}
+{\item En \emph{Rutinas}, presionar \emph{Nueva rutina} y elegir
+ \emph{Crear personalizada}.
+ \item Escribir el nombre de la rutina.
+ \item Presionar \emph{Agregar día} dos veces y escribir el enfoque de cada
+ día.
+ \item En cada día, presionar \emph{Agregar ejercicio a este día} y elegir
+ ejercicios.
+ \item Presionar \emph{Guardar rutina}.}
+{La rutina se guarda mediante la función \texttt{guardarRutina} y queda como
+rutina activa.}
+{La prueba fue exitosa: la rutina se guardó y apareció como activa.}
+
+\pruebafuncional{CP-23}{RF3.2}
+{Validación de la rutina personalizada}
+{Verificar que no se guarden rutinas incompletas.}
+{\item Planificador de rutina personalizada abierto.}
+{\item Dejar vacío el nombre y presionar \emph{Guardar rutina}.
+ \item Escribir el nombre, agregar un día sin ejercicios y presionar
+ \emph{Guardar rutina}.}
+{La rutina no se guarda y se muestra el motivo en cada caso.}
+{La prueba fue exitosa: los dos intentos fueron rechazados con su mensaje.}
+
+\pruebafuncional{CP-24}{RF3.3}
+{Agregar un ejercicio desde la ficha}
+{Verificar que un ejercicio se agregue a la rutina activa y que no se
+dupliquen ejercicios en un mismo día.}
+{\item Usuario con una rutina activa.
+ \item Ficha de una máquina abierta.}
+{\item Presionar \emph{Añadir a mi rutina}.
+ \item Elegir un ejercicio y un día de la rutina.
+ \item Repetir la acción con el mismo ejercicio y el mismo día.}
+{La primera vez el ejercicio se agrega al día; la segunda se informa que ya
+existe.}
+{La prueba fue exitosa: el ejercicio se agregó una sola vez y se avisó del
+duplicado.}
+
+\pruebafuncional{CP-25}{RF3.3}
+{Cambio y eliminación de rutinas}
+{Verificar que el usuario pueda cambiar la rutina activa y eliminar
+rutinas.}
+{\item Usuario con al menos dos rutinas guardadas.}
+{\item En \emph{Rutinas}, activar otra rutina.
+ \item Abrir el inicio y revisar la tarjeta \emph{Hoy}.
+ \item Volver a \emph{Rutinas} y eliminar una rutina que no esté activa.}
+{La nueva rutina activa se muestra en el inicio y la rutina eliminada
+desaparece de la lista.}
+{La prueba fue exitosa: el cambio y la eliminación se reflejaron en tiempo
+real.}
+
+\pruebafuncional{CP-26}{RF3.3}
+{Acceso a la máquina desde la rutina}
+{Verificar que un ejercicio de la rutina asociado a una máquina abra su
+ficha.}
+{\item Rutina activa con un ejercicio agregado desde una ficha.}
+{\item En \emph{Rutinas}, expandir el día que contiene el ejercicio.
+ \item Presionar el ejercicio.}
+{Se abre la ficha de la máquina asociada.}
+{La prueba fue exitosa: se abrió la ficha correspondiente.}
+
+% =====================================================================
+\section{Nutrición: alimentos e IMC}
+% =====================================================================
+
+\pruebafuncional{CP-27}{RF4.1}
+{Cálculo del IMC}
+{Verificar el cálculo y la clasificación del índice de masa corporal.}
+{\item Pestaña \emph{Nutrición} abierta en la vista \emph{Calc. IMC}.}
+{\item Ingresar 70 en \emph{Peso (kg)} y 175 en \emph{Altura (cm)}.
+ \item Presionar \emph{Calcular}.}
+{Se muestra un IMC de 22.9 con la categoría \emph{Normal} y su mensaje
+orientativo.}
+{La prueba fue exitosa: el valor y la categoría fueron los esperados.}
+
+\pruebafuncional{CP-28}{RF4.1}
+{Validación de la calculadora de IMC}
+{Verificar que la calculadora rechace valores fuera de rango.}
+{\item Vista \emph{Calc. IMC} abierta.}
+{\item Ingresar un peso de 5~kg y presionar \emph{Calcular}.
+ \item Corregir el peso, ingresar una altura de 20~cm y presionar
+ \emph{Calcular}.}
+{Se muestra el mensaje de validación y no se calcula el IMC.}
+{La prueba fue exitosa: ambos valores fueron rechazados.}
+
+\pruebafuncional{CP-29}{RF4.1}
+{Historial de cálculos de IMC}
+{Verificar que cada cálculo se registre en el historial del usuario.}
+{\item Vista \emph{Calc. IMC} abierta.}
+{\item Realizar un cálculo válido.
+ \item Revisar el historial de cálculos.}
+{El cálculo queda registrado en \texttt{registrosNutricionales} con su
+fecha.}
+{La prueba fue exitosa: el cálculo apareció en el historial.}
+
+\pruebafuncional{CP-30}{RF5.1}
+{Búsqueda y registro de un alimento}
+{Verificar la búsqueda en español mediante la función
+\texttt{buscarAlimentos} y el cálculo de la porción.}
+{\item Vista \emph{Diario} abierta.
+ \item Conexión a Internet.}
+{\item Presionar \emph{Añadir alimento}.
+ \item Escribir ``pollo'' en el buscador.
+ \item Elegir un resultado e ingresar 150~g.
+ \item Revisar la vista previa y confirmar el registro.}
+{Se listan alimentos de USDA; la vista previa y el registro muestran las
+mismas calorías y macronutrientes de la porción.}
+{La prueba fue exitosa: el alimento se registró con los valores de la vista
+previa.}
+
+\pruebafuncional{CP-31}{RF5.2}
+{Registro de un alimento rápido}
+{Verificar el registro de uno de los alimentos rápidos.}
+{\item Vista \emph{Diario} abierta.}
+{\item Presionar \emph{Añadir alimento}.
+ \item Tocar un alimento rápido, por ejemplo, ``Huevo''.}
+{El alimento se agrega al día con sus calorías y macronutrientes.}
+{La prueba fue exitosa: el alimento apareció en \emph{Comido hoy}.}
+
+\pruebafuncional{CP-32}{RF5.2}
+{Registro manual de un alimento}
+{Verificar que el usuario pueda ingresar un alimento que no está en la
+búsqueda.}
+{\item Vista \emph{Diario} abierta.}
+{\item Presionar \emph{Añadir alimento} y elegir la opción manual.
+ \item Escribir el nombre y las calorías.
+ \item Guardar el registro.}
+{El alimento se agrega al día con las calorías ingresadas.}
+{La prueba fue exitosa: el alimento manual se agregó al diario.}
+
+\pruebafuncional{CP-33}{RF5.3}
+{Resumen diario y eliminación de un registro}
+{Verificar que el resumen del día se actualice al eliminar un alimento.}
+{\item Diario con al menos dos alimentos registrados hoy.}
+{\item Revisar \emph{Calorías del día} y las barras de macronutrientes.
+ \item Eliminar un alimento de \emph{Comido hoy}.
+ \item Volver a revisar el resumen.}
+{Las calorías y los macronutrientes se recalculan y el registro eliminado
+desaparece de la lista.}
+{La prueba fue exitosa: el resumen se actualizó en tiempo real.}
+
+% =====================================================================
+\section{Progreso, entrenamientos y reportes}
+% =====================================================================
+
+\pruebafuncional{CP-34}{RF4.2}
+{Registro del peso}
+{Verificar el registro de una medición corporal con su IMC.}
+{\item Perfil con estatura registrada.
+ \item Pestaña \emph{Progreso} abierta en la vista \emph{Cuerpo}.}
+{\item Desplazarse hasta \emph{Registrar peso}.
+ \item Verificar que la altura aparece precargada.
+ \item Ingresar el peso y guardar.}
+{Se crea el registro en \texttt{progresoFisico} con su IMC y aparece en el
+historial.}
+{La prueba fue exitosa: el registro se guardó con su IMC.}
+
+\pruebafuncional{CP-35}{RF4.2}
+{Validación del registro de peso}
+{Verificar que no se guarden pesos fuera de rango.}
+{\item Vista \emph{Cuerpo} abierta.}
+{\item Ingresar un peso de 0 y guardar.
+ \item Ingresar un peso mayor de 500~kg y guardar.}
+{Se muestra el mensaje de validación y no se guarda el registro.}
+{La prueba fue exitosa: ambos valores fueron rechazados.}
+
+\pruebafuncional{CP-36}{RF6.1}
+{Gráfico de evolución corporal}
+{Verificar el gráfico de peso e IMC.}
+{\item Usuario con más de ocho registros de peso.}
+{\item En la vista \emph{Cuerpo}, revisar \emph{Evolución corporal}.
+ \item Alternar entre \emph{Peso} e \emph{IMC}.}
+{El gráfico muestra como máximo los ocho últimos registros de la métrica
+elegida, con el mínimo, el promedio y el máximo.}
+{La prueba fue exitosa: el gráfico cambió de métrica y mostró ocho puntos.}
+
+\pruebafuncional{CP-37}{RF6.1}
+{Variación y categoría actual}
+{Verificar el cálculo de la variación total y la categoría de IMC actual.}
+{\item Registros de peso de 80~kg y luego de 77.5~kg.}
+{\item Abrir la vista \emph{Cuerpo}.
+ \item Revisar las tarjetas superiores.}
+{La tarjeta \emph{Cambio total} muestra $-2.5$~kg y la categoría corresponde
+al último IMC registrado.}
+{La prueba fue exitosa: la variación y la categoría fueron correctas.}
+
+\pruebafuncional{CP-38}{RF6.2}
+{Marcado de un entrenamiento}
+{Verificar que se registre un solo entrenamiento por fecha.}
+{\item Usuario con una rutina activa.}
+{\item Marcar como completado el día de hoy.
+ \item Volver a marcarlo.
+ \item Desmarcarlo.}
+{Existe un solo registro para la fecha; al desmarcar, el registro se
+elimina.}
+{La prueba fue exitosa: no se duplicó el registro y se eliminó al
+desmarcar.}
+
+\pruebafuncional{CP-39}{RF6.2}
+{Racha y conteo semanal}
+{Verificar el cálculo de la racha, la semana y el total.}
+{\item Usuario con una rutina activa.}
+{\item Marcar entrenamientos en días consecutivos.
+ \item Abrir \emph{Progreso} en la vista \emph{Entrenos}.}
+{La racha, los días de la semana (de lunes a domingo) y el total de
+entrenamientos se actualizan.}
+{La prueba fue exitosa: los tres indicadores mostraron los valores
+esperados.}
+
+\pruebafuncional{CP-40}{RF6.2}
+{Resumen en la pantalla de inicio}
+{Verificar que el inicio muestre la rutina activa y el avance de la semana.}
+{\item Usuario con una rutina activa y registros de entrenamiento.}
+{\item Abrir la pestaña \emph{Inicio}.
+ \item Revisar la tarjeta \emph{Hoy} y la sección \emph{Esta semana}.}
+{Se muestran el día de la rutina con su enfoque y número de ejercicios, la
+racha y los días completados de la semana.}
+{La prueba fue exitosa: el inicio mostró la información de la rutina
+activa.}
+
+\pruebafuncional{CP-41}{RF6.1}
+{Reporte de progreso en PDF}
+{Verificar la generación y el envío del reporte personalizado.}
+{\item Usuario con registros de peso, entrenamientos y alimentación.}
+{\item En \emph{Progreso}, abrir la opción de reporte en PDF.
+ \item Elegir el período de 7 días y generar el reporte.
+ \item Repetir con 30 días, 90 días y todo el historial.
+ \item Compartir uno de los archivos.}
+{Se genera un PDF con perfil, peso e IMC, entrenamientos y alimentación
+frente a la meta, y se abre el menú del sistema para compartirlo.}
+{La prueba fue exitosa: se generaron los cuatro reportes y se abrió el menú
+para compartirlos.}
+
+% =====================================================================
+\section{Reconocimiento en la nube y realidad aumentada}
+% =====================================================================
+
+\pruebafuncional{CP-42}{RF2.4}
+{Reconocimiento en la nube y respaldo local}
+{Verificar el reconocimiento con el detector de Ultralytics y el respaldo
+cuando el servicio no está disponible.}
+{\item Reconocimiento en la nube activado.
+ \item Permiso de cámara concedido.}
+{\item Con conexión a Internet, capturar una máquina.
+ \item Desactivar la conexión y capturar la misma máquina.
+ \item Con conexión, capturar una imagen que no sea una máquina.}
+{Con conexión se proponen hasta tres candidatas con su caja; sin conexión se
+usa el modelo local sin cerrar el escáner; si no se reconoce ninguna máquina
+del catálogo se abre la selección manual.}
+{La prueba fue exitosa: los tres escenarios se comportaron como se
+esperaba.}
+
+\pruebafuncional{CP-43}{RF2.4}
+{Anclaje de la información con ARCore}
+{Verificar que la información de la máquina quede fija en el lugar donde se
+encuentra la máquina.}
+{\item Teléfono compatible con ARCore (Infinix HOT 50 Pro+).
+ \item Reconocimiento en la nube activado.}
+{\item Abrir el escáner y mover lentamente el teléfono.
+ \item Presionar \emph{Identificar máquina} y confirmar una candidata.
+ \item Caminar de lado y girar el teléfono mientras se analiza la imagen.
+ \item Apuntar fuera de la máquina.}
+{La etiqueta con el nombre y la instrucción queda junto al punto colocado,
+usa la dirección original de la captura y se oculta al salir del encuadre.}
+{La prueba fue exitosa: la etiqueta se mantuvo anclada junto a la máquina.}
+
+\pruebafuncional{CP-44}{RF2.4}
+{Casos límite del escáner}
+{Verificar el comportamiento del escáner en condiciones adversas y en
+teléfonos sin ARCore.}
+{\item Teléfono con ARCore y teléfono sin ARCore (Samsung Galaxy A21s).}
+{\item Escanear una escena sin superficie detectable.
+ \item Presionar \emph{Recolocar información} y luego \emph{Escanear otra}.
+ \item Volver atrás y pasar la aplicación a segundo plano.
+ \item Escanear con poca luz y con el permiso de cámara denegado.
+ \item Repetir el escaneo en el teléfono sin ARCore.}
+{Sin superficie se pide tocar una junto a la máquina; no reaparecen fichas ni
+respuestas de capturas anteriores; sin ARCore o sin cámara se ofrece la cámara
+convencional o el catálogo.}
+{La prueba fue exitosa: el escáner respondió correctamente en todos los
+escenarios.}
