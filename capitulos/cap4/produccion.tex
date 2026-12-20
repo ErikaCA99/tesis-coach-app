@@ -215,17 +215,17 @@ la Tabla~\ref{tab:hu-it1-login} corresponde al inicio de sesión y la
 Tabla~\ref{tab:hu-it1-registro}, al registro de usuario y la configuración
 de su perfil.
 
+\subsubsection{Planificación}
+
 \begin{table}[H]
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
 
-\subsubsection{Planificación}
-
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
 01  & CoachApp& 20 horas \\
 \hline
@@ -253,7 +253,7 @@ El usuario intenta iniciar sesión con Google.
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
-El usuario intenta iniciar sesion con correo y contraseña.
+El usuario intenta iniciar sesión con correo y contraseña.
 } \\
 \hline
 
@@ -283,15 +283,8 @@ inicia la sesión.
 
 \subsubsection{Codificación}
 
-\capturados{login}{Inicio de sesión}{inicio-de-sesion-2}{Inicio de sesion con Google}
+\capturados{login}{Inicio de sesión}{inicio-de-sesion-2}{Inicio de sesión con Google}
   {Pantallas de inicio de sesión con correo y contraseña o Google}{fig:cap-auth}
-
-\subsubsection{Pantalla de registro.}
-
-En esta pantalla el usuario crea una cuenta ingresando su nombre, correo electrónico y
-contraseña. Firebase Authentication registra la cuenta y la aplicación
-crea el perfil del usuario en Cloud Firestore
-(Código~\ref{lst:auth-registro}).
 
 \subsubsection{Pantalla de registro.}
 
@@ -300,7 +293,7 @@ correo electrónico y contraseña. El formulario se valida con un esquema Zod:
 exige nombre y apellido, un correo válido, una contraseña de al menos seis
 caracteres y que coincida con su confirmación. Luego, Firebase Authentication
 registra la cuenta y la aplicación crea el perfil del usuario en Cloud
-Firestore.
+Firestore (Código~\ref{lst:registro}).
 
 \begin{lstlisting}[language=TypeScript, caption={Validación del formulario y registro en \texttt{AuthController}}, label={lst:registro}]
 export const registroFormSchema = z
@@ -338,7 +331,7 @@ async registrar(datos: DatosRegistro): Promise<string> {
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
 02 & CoachApp & 20 horas \\
 \hline
@@ -373,7 +366,7 @@ Ingresar dos contraseñas diferentes en el campo contraseña y en confirmar cont
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
-Ingresar datos invalidos en los campos de registro.
+Ingresar datos inválidos en los campos de registro.
 } \\
 \hline
 
@@ -445,7 +438,7 @@ esPerfilCompleto(perfil: Usuario | null): boolean {
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
 03 & CoachApp & 15 horas\\
 \hline
@@ -541,13 +534,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de catálogo de
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-04 & CoachApp & Por completar \\
+04 & CoachApp & 40 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de catálogo de máquinas}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 24/03/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -576,7 +569,7 @@ solo las máquinas que cumplen todos los criterios.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Alto \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -606,7 +599,12 @@ incluye además las variantes comerciales de la máquina. En la parte inferior,
 el botón \emph{Añadir a mi rutina} agrega un ejercicio a la rutina activa y el
 botón con el icono de cámara abre el escáner (Figura~\ref{fig:cap-ficha}).
 
-\captura{maquinas-ficha}{Pantalla de ficha de máquina}{fig:cap-ficha}
+\capturacinco{maquinas-ficha}{Ficha de máquina}
+  {maquinas-ficha-02}{Uso correcto de una máquina}
+  {maquinas-ficha-04}{Errores al usar una máquina}
+  {maquinas-ficha-05}{Prevención de lesiones al usar una máquina}
+  {maquinas-ficha-03}{Claves de uso correcto de una máquina}
+  {Pantalla de ficha de máquina}{fig:cap-ficha}
 
 A continuación, se describe la \emph{Story Card} de la pantalla de ficha de máquina:
 
@@ -618,13 +616,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de ficha de má
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-05 & CoachApp & Por completar \\
+05 & CoachApp & 45 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de ficha de máquina}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 22/04/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -659,7 +657,7 @@ comerciales.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Medio \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -694,8 +692,8 @@ fuera de la aplicación mediante un proceso de cuatro pasos
     descripción, los músculos principales y secundarios, la guía de uso, los
     errores comunes y las pautas de prevención de lesiones, contrastando la
     información con guías de entrenamiento reconocidas sin copiar sus textos.
-    \item \textbf{Animaciones:} se asociaron 95 animaciones GIF de WorkoutX,
-    al menos una por máquina, descargadas mediante su API oficial y
+    \item \textbf{Animaciones:} se asociaron 95 animaciones GIF de WorkoutX
+    (WorkoutX, s.~f.), al menos una por máquina, descargadas mediante su API oficial y
     respetando sus condiciones de uso.
 \end{enumerate}
 
@@ -718,16 +716,11 @@ fuera de la aplicación mediante un proceso de cuatro pasos
 \fuente{Elaboración propia.}
 \end{figure}
 
-Un \emph{script} carga los textos en Firestore y los archivos multimedia en
-Storage. Puede ejecutarse nuevamente sin duplicar los documentos. Cada
-ejercicio conserva los identificadores de su fuente para reconocer el origen
-del contenido.
-
-\paragraph{Consulta y filtrado.} \archivo{machineRepository} descarga los 35
-documentos del catálogo una vez por sesión y los mantiene en memoria. Antes
-de utilizarlos, valida su estructura con Zod y descarta los que no cumplen el
-esquema. La búsqueda y los filtros se resuelven sobre esa copia local, sin
-nuevas consultas a la red. El filtrado ignora mayúsculas y tildes
+\paragraph{Consulta y filtrado.} La aplicación carga los 35
+documentos del catálogo una vez por sesión. Antes de conservarlos 
+en memoria, valida su estructura con Zod y descarta los documentos 
+que no cumplen el esquema definido. Las búsquedas y los filtros se 
+aplican sobre la copia en memoria, sin realizar nuevas consultas a la red. La búsqueda encuentra coincidencias independientemente del uso de mayúsculas o tildes.
 (Código~\ref{lst:filtrar}).
 
 \begin{lstlisting}[language=TypeScript, caption={Regla de filtrado del catálogo en \texttt{MachinesController}}, label={lst:filtrar}]
@@ -748,12 +741,10 @@ filtrar(catalogo: Maquina[], filtros: FiltrosMaquinas): Maquina[] {
 \paragraph{Imágenes desde Storage.} Las rutas de Storage se convierten en URL
 de descarga mediante \archivo{storageService}, que almacena en caché cada URL
 ya resuelta. En la interfaz, el componente \archivo{ImagenStorage}, construido
-sobre \archivo{expo-image}, muestra tanto imágenes estáticas como animaciones
+sobre expo, muestra tanto imágenes estáticas como animaciones
 GIF.
 
 % ---------------------------------------------------------------------
-% MEJORADO (27 oct 2026): ver cabecera en exploracion.tex. Cambios: alcance de la RA acotado
-% (Azuma, 1997), umbral de aceptación del reconocimiento, funciones guardarRutina y buscarAlimentos.
 \subsection{Iteración 3: Escáner de máquinas con superposición de información}
 \label{subsec:it3}
 
@@ -770,7 +761,7 @@ En los teléfonos compatibles con ARCore, el nombre y la instrucción de la
 máquina quedan fijados en el lugar donde está cuando se mueve la cámara
 (Figura~\ref{fig:cap-escaner}).
 
-\capturados{escaner-camara}{Escaneo}{escaner-detectada}{Ficha superpuesta}
+\captura{escaneo-maquina}
   {Pantalla del escáner de máquinas}{fig:cap-escaner}
 
 A continuación, se describe la \emph{Story Card} de la pantalla del escáner de máquinas:
@@ -783,13 +774,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla del escáner de
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-06 & CoachApp & Por completar \\
+06 & CoachApp & 60 horas\\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla del escáner de máquinas}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 28/05/2026\\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -841,7 +832,7 @@ instrucción se colocan sobre el punto de la escena detectado.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Alto \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -868,7 +859,7 @@ reconocimiento. Al confirmar el resultado, se muestran los datos de la máquina
 y un acceso a su ficha. La identificación se realiza sobre la fotografía,
 no de forma continua sobre el vídeo.
 
-En los dispositivos compatibles, \archivo{CoachAR} permite fijar la
+En los dispositivos compatibles, la realidad aumentada permite fijar la
 información en el espacio mediante ARCore. En los demás, \archivo{expo-camera}
 muestra la ficha superpuesta sobre la imagen. Esta
 distinción corresponde al alcance definido en las
@@ -876,21 +867,52 @@ secciones~\ref{subsec:ra-alcance} y~\ref{sec:des-alcance}.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[node distance=2.0cm and 1.8cm, font=\footnotesize,
-  est/.style={rectangle, rounded corners=8pt, draw=black!70, fill=green!8,
-    minimum width=2.3cm, minimum height=0.8cm, align=center}]
-  \node[est] (ini) at (0,0) {inicio};
-  \node[est] (esc) at (3.8,0) {escaneando};
-  \node[est] (ana) at (7.6,0) {analizando};
-  \node[est] (eli) at (7.6,-2.6) {eligiendo};
-  \node[est, fill=green!25] (det) at (3.8,-2.6) {detectada};
-  \draw[flecha] (ini) -- node[above, font=\scriptsize]{permiso} (esc);
-  \draw[flecha] (esc) -- node[above, font=\scriptsize]{capturar} (ana);
-  \draw[flecha] (ana) -- node[right, font=\scriptsize, align=left]{confianza $<0{,}8$\\(sugerencia)} (eli);
-  \draw[flecha] (ana) -- node[above, sloped, font=\scriptsize, pos=0.45]{confianza $\geq 0{,}8$} (det);
-  \draw[flecha] (eli) -- node[below, font=\scriptsize]{el usuario confirma} (det);
-  \draw[flecha] (det.north) -- node[left, font=\scriptsize]{escanear otra} (esc.south);
-  \draw[flecha] (ini.south) |- node[pos=0.75, below, font=\scriptsize]{desde la ficha (\texttt{?maquinaId})} (det.west);
+\begin{tikzpicture}[
+  font=\footnotesize,
+  estado/.style={
+    rectangle, rounded corners=5pt,
+    draw=black!55, fill=green!7,
+    minimum width=2.3cm, minimum height=9mm,
+    align=center, font=\footnotesize\bfseries
+  },
+  resultado/.style={estado, fill=green!23, draw=green!45!black},
+  transicion/.style={
+    flecha, semithick, draw=black!70
+  },
+  texto/.style={
+    font=\scriptsize, align=center, fill=white, inner sep=2pt
+  }
+]
+
+\node[estado]    (ini) at (0,0)      {Inicio};
+\node[estado]    (esc) at (4,0)      {Escaneando};
+\node[estado]    (ana) at (8,0)      {Analizando};
+\node[estado]    (eli) at (8,-3)     {Eligiendo};
+\node[resultado] (det) at (4,-3)     {Detectada};
+
+\draw[transicion] (ini) --
+  node[texto, above]{Permiso\\concedido} (esc);
+
+\draw[transicion] (esc) --
+  node[texto, above]{Capturar\\imagen} (ana);
+
+\draw[transicion] (ana) --
+  node[texto, right]{Confianza $< 0{,}8$\\Mostrar sugerencia} (eli);
+
+\draw[transicion] (ana.south west) --
+  node[texto, midway, sloped, above]{Confianza $\geq 0{,}8$}
+  (det.north east);
+
+\draw[transicion] (eli) --
+  node[texto, below]{El usuario\\confirma} (det);
+
+\draw[transicion] (det.north) --
+  node[texto, left]{Escanear\\otra máquina} (esc.south);
+
+\draw[transicion, dashed] (ini.south) -- (0,-4.3) --
+  node[texto, below]{Acceso desde la ficha de la máquina}
+  (4,-4.3) -- (det.south);
+
 \end{tikzpicture}
 \caption{Diagrama de estados del escáner de máquinas}
 \label{fig:estados-escaner}
@@ -940,11 +962,10 @@ cambios de fondo, encuadre, brillo y desenfoque.
 \paragraph{Reconocimiento en la nube con Ultralytics.} El detector final es
 YOLO26m, entrenado durante 80 épocas con imágenes de 640$\times$640 píxeles
 y 52 clases anotadas en Ultralytics Platform. Su salida se mapea a las 35
-máquinas del catálogo. La distribución de datos, la versión inicial y los
-resultados se detallan en la sección~\ref{sec:pruebas-ia}.
+máquinas del catálogo.
 
 \paragraph{Integración del reconocimiento.} El modo en la nube se activa
-con \archivo{EXPO\_PUBLIC\_RECONOCIMIENTO\_NUBE}. La aplicación reduce la
+con \archivo{EXPO\_PUBLIC\_\allowbreak RECONOCIMIENTO\_\allowbreak NUBE}. La aplicación reduce la
 fotografía a 640 píxeles en su lado mayor, sin recortarla, y la envía a la
 Cloud Function \archivo{reconocerMaquina}. Esta función consulta el detector
 publicado en Ultralytics Platform y mantiene la clave de acceso en el servidor.
@@ -1025,8 +1046,6 @@ Las fotografías y poses no se guardan en Firestore.
 % ---------------------------------------------------------------------
 \subsection{Iteración 4: Rutinas personalizadas y planificación}
 \label{subsec:it4}
-% REVISIÓN: HU-15 y HU-16 también se emplean en la iteración 3.
-% Conciliar la numeración con la matriz de trazabilidad antes de renumerar.
 
 \subsubsection{Pantalla de rutinas}
 
@@ -1054,13 +1073,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de rutinas:
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-07 & CoachApp & Por completar \\
+07 & CoachApp & 30 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de rutinas}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 06/06/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1096,7 +1115,7 @@ su ficha.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Alto \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1135,13 +1154,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de rutina perso
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-08 & CoachApp & Por completar \\
+08 & CoachApp & 40 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de rutina personalizada}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 12/06/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1169,7 +1188,7 @@ se agrega al día elegido.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Medio \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1213,7 +1232,7 @@ siguiendo la progresión recomendada por Kraemer y Ratamess (2004).
 \label{tab:reglas-frecuencia}
 \begin{tabular}{|L{6.5cm}|C{3cm}|}
 \hline
-\rowcolor{encabezado} \textbf{Regla} & \textbf{Días por semana} \\
+\rowcolor{encabezado} \encab{Regla} & \encab{Días por semana} \\
 \hline
 SI nivel = principiante & 3 \\ \hline
 SI nivel = intermedio & 4 \\ \hline
@@ -1233,7 +1252,7 @@ descansos asignados a cada objetivo.
 \label{tab:reglas-parametros}
 \begin{tabular}{|L{5.4cm}|C{1.6cm}|C{2.7cm}|C{2.1cm}|}
 \hline
-\rowcolor{encabezado} \textbf{Regla} & \textbf{Series} & \textbf{Repeticiones} & \textbf{Descanso} \\
+\rowcolor{encabezado} \encab{Regla} & \encab{Series} & \encab{Repeticiones} & \encab{Descanso} \\
 \hline
 SI objetivo = ganar masa muscular & 4 & 9 & 90 s \\ \hline
 SI objetivo = mantenimiento & 3 & 12 & 60 s \\ \hline
@@ -1257,8 +1276,8 @@ disponibilidad del usuario.
 \label{tab:reglas-division}
 \begin{tabularx}{\textwidth}{|C{1.3cm}|Y|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Días} & \textbf{Objetivo de fuerza (ganar masa, mantenimiento)} &
-\textbf{Objetivo con énfasis cardio (perder peso, resistencia)} \\
+\rowcolor{encabezado} \encab{Días} & \encab{Objetivo de fuerza (ganar masa, mantenimiento)} &
+\encab{Objetivo con énfasis cardio (perder peso, resistencia)} \\
 \hline
 3 & Empuje -- Tirón -- Pierna & Empuje -- Cardio -- Pierna \\ \hline
 4 & Empuje -- Tirón -- Pierna -- Cuerpo completo & Empuje -- Tirón -- Cardio
@@ -1276,7 +1295,7 @@ disponibilidad del usuario.
 \label{tab:reglas-ajuste}
 \begin{tabularx}{\textwidth}{|L{6.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Regla} & \textbf{Efecto} \\
+\rowcolor{encabezado} \encab{Regla} & \encab{Efecto} \\
 \hline
 SI días disponibles $<$ días del nivel & Se usan los días disponibles; nunca
 se supera el máximo del nivel (3, 4 o 5). \\ \hline
@@ -1347,25 +1366,27 @@ export function generarPlanHeuristico(
 }
 \end{lstlisting}
 
-\paragraph{Recomendador de rutinas con TensorFlow Lite.} Además de las reglas, la
-aplicación incluye un modelo de aprendizaje automático (versión 1.1.0) que
-decide la estructura de la rutina. El modelo \textbf{no genera la rutina
-completa}: predice dos clases, una plantilla semanal entre seis y un esquema de
-carga entre cuatro, que el código convierte en el plan con la misma función
-\archivo{construirPlan} que usan las reglas. Su entrada es un vector de diez
-características en un orden fijo, definido en \archivo{services/ai/features.ts}
-(edad, género en dos columnas, IMC, nivel, días disponibles y el objetivo
-codificado en cuatro columnas); los datos que faltan en el perfil reciben
-valores por defecto. La normalización va dentro del propio modelo para no
-duplicarla entre Python y TypeScript.
+\paragraph{Recomendador de rutinas con TensorFlow Lite.} 
+La aplicación combina reglas predefinidas con un modelo de aprendizaje
+automático para recomendar rutinas. El modelo realiza dos elecciones:
+selecciona una de seis formas de organizar los entrenamientos de la semana
+y uno de cuatro esquemas de carga. Con esas elecciones, la aplicación
+construye la rutina completa mediante el mismo procedimiento que utiliza
+cuando aplica las reglas predefinidas.
 
-La arquitectura es un perceptrón multicapa pequeño (Figura~\ref{fig:flujo-planificador}):
-una capa de normalización, dos capas densas de 64 y 32 neuronas y dos cabezas
-con activación \emph{softmax} (una de seis y otra de cuatro clases) cuyas
-salidas se concatenan en un único tensor de diez valores. Se entrenó con el
-\emph{script} \archivo{ml/train\_routine\_model.py} y se exportó a un archivo
-de TensorFlow Lite de 16\,672 bytes, cuya salida coincide al 100\,\% con la del
-modelo de Keras.
+Para hacer la recomendación, el modelo utiliza la edad, el género, el
+índice de masa corporal (IMC), el nivel de entrenamiento, los días
+disponibles y el objetivo del usuario. Estos datos se representan mediante
+diez valores numéricos. Si falta algún dato del perfil, la aplicación
+utiliza un valor predeterminado. El modelo ajusta las escalas de esos
+valores antes de procesarlos.
+
+El modelo utiliza una red neuronal pequeña con dos capas de 64 y 32
+neuronas, respectivamente. Su salida contiene diez puntuaciones: seis
+para las opciones de organización semanal y cuatro para los esquemas
+de carga. La opción con mayor puntuación en cada grupo determina la
+recomendación. Tras el entrenamiento, el modelo se exportó a TensorFlow
+Lite para ejecutarlo en el dispositivo móvil.
 
 \begin{figure}[H]
 \centering
@@ -1386,49 +1407,40 @@ modelo de Keras.
 \fuente{Elaboración propia.}
 \end{figure}
 
-\paragraph{Datos de entrenamiento.} No existen datos de usuarios reales con
-resultados conocidos, por lo que el conjunto de entrenamiento es
-\textbf{sintético}: se generaron 60\,000 perfiles aleatorios (42\,000 para
-entrenar, 9\,000 para validar y 9\,000 para probar) con edades de 14 a 90 años,
-IMC de 15 a 45, tres niveles, cuatro objetivos y de dos a seis días
-disponibles: el 40\,\% imita a usuarios típicos de gimnasio, el 35\,\% recorre
-todo el rango válido y el 25\,\% se concentra junto a los umbrales de las
-reglas. Cada perfil se etiquetó con una copia exacta de la función
-\archivo{decidirClases}. En consecuencia, el modelo aprende a \emph{imitar} las
-reglas; su exactitud mide cuán bien las reproduce y \textbf{no} demuestra que
-las rutinas sean mejores para los usuarios que las producidas por las reglas.
+\paragraph{Datos de entrenamiento.} 
+El modelo se entrenó con perfiles sintéticos, es decir, perfiles
+generados para simular distintos tipos de usuario. Se crearon
+60\,000 perfiles: 42\,000 para entrenar el modelo, 9\,000 para validarlo
+durante el desarrollo y 9\,000 para evaluar su desempeño final.
+Los perfiles incluían edades de 14 a 90 años, valores de IMC de 15 a 45,
+tres niveles de entrenamiento, cuatro objetivos y una disponibilidad
+de dos a seis días por semana. El 40\,\% representaba perfiles típicos
+de gimnasio, el 35\,\% cubría todo el rango de valores admitidos y el
+25\,\% se concentraba cerca de los valores en los que las reglas cambian
+la recomendación.
 
-\paragraph{Respaldo por reglas.} La función \archivo{planificarRutina}
-(\archivo{services/ai/routinePlanner.ts}) ejecuta el modelo y toma el mínimo
-de las probabilidades de la plantilla y del esquema como confianza. Si la
-confianza es menor que 0,6, si el modelo no está disponible o si la
-inferencia falla, usa \archivo{decidirClases}. Ambos caminos terminan en
-\archivo{construirPlan}, por lo que la rutina tiene siempre la misma forma. La
-rutina guardada registra su origen (\texttt{modelo} o \texttt{heuristica}), la
-versión del modelo y la confianza, de modo que cada recomendación puede
-auditarse.
+Para cada perfil, se aplicaron las reglas predefinidas para obtener la
+respuesta esperada. Así, la exactitud del modelo indica con qué frecuencia
+reproduce las decisiones de esas reglas.
 
-\paragraph{Rutina personalizada y planificación.} Para el objetivo OE4 se
-construyó el planificador \archivo{routines/custom}, donde el usuario
-agrega días, asigna a cada uno un enfoque y elige ejercicios desde un modal
-de búsqueda, ajustando series, repeticiones y descanso. Los datos se validan
-con Zod con límites razonables (de 1 a 7 días, de 1 a 20 series, de 1 a 100
-repeticiones y hasta 10 minutos de descanso). Desde la ficha de cualquier
-máquina, el botón ``Agregar a Mi Rutina'' permite añadir uno de sus
-ejercicios a un día de la rutina activa; el controlador rechaza duplicados en
-el mismo día.
+\paragraph{Respaldo por reglas.} 
+El modelo asigna una probabilidad a cada una de sus dos elecciones:
+la organización semanal y el esquema de carga. La aplicación toma la
+menor de ambas como medida de confianza. Si esta es inferior a 0,6, si
+el modelo no está disponible o si ocurre un error al ejecutarlo, la
+aplicación recurre a las reglas predefinidas. En ambos casos, el plan
+se construye con el mismo procedimiento y mantiene el mismo formato.
 
-La pantalla \archivo{routines/index} presenta el plan semanal de la rutina
-activa como una lista de días expandibles y permite cambiar la rutina activa,
-eliminar rutinas y crear nuevas. Las rutinas se observan en tiempo real con
-\archivo{onSnapshot}, por lo que cualquier cambio se refleja sin recargar
-(RNF3). La creación y la actualización de rutinas no se realizan mediante
-escritura directa en Firestore, sino a través de la función callable
-\archivo{guardarRutina}, que valida la estructura de los datos, asigna el
-propietario a partir de la identidad autenticada (y no del contenido enviado
-por el cliente) y limita la frecuencia de uso a 20 solicitudes por minuto y 200
-por hora por usuario; las reglas de seguridad rechazan la creación directa de
-documentos en esa colección (Anexo~\ref{anx:reglas}).
+\paragraph{Rutina personalizada y planificación.}
+La aplicación permite crear una rutina
+personalizada. El usuario puede añadir días, definir el enfoque de cada
+uno, buscar ejercicios y ajustar las series, las repeticiones y el tiempo
+de descanso. La aplicación admite rutinas de 1 a 7 días, de 1 a 20 series
+
+La pantalla de rutinas muestra el plan semanal y permite desplegar
+cada día para consultar sus ejercicios. Desde allí, el usuario puede
+crear o eliminar rutinas y elegir cuál mantener activa. Los cambios se
+reflejan en pantalla en tiempo real, sin necesidad de recargarla.
 
 % ---------------------------------------------------------------------
 \subsection{Iteración 5: Nutrición, diario de alimentación e IMC}
@@ -1459,13 +1471,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla del diario de a
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-09 & CoachApp & Por completar \\
+09 & CoachApp & 10 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla del diario de alimentación}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 16/06/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1502,7 +1514,7 @@ físicos del usuario.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Alto \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1528,6 +1540,7 @@ categoría (Figura~\ref{fig:cap-nutricion-imc}).
 
 \captura{nutricion-imc}{Pantalla de calculadora de IMC}{fig:cap-nutricion-imc}
 
+
 A continuación, se describe la \emph{Story Card} de la pantalla de calculadora de IMC:
 
 \begin{table}[H]
@@ -1538,13 +1551,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de calculadora 
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-10 & CoachApp & Por completar \\
+10 & CoachApp & 15 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de calculadora de IMC}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 19/06/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1571,7 +1584,7 @@ Verificar que cada cálculo crea un documento en
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Bajo\\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1588,15 +1601,15 @@ validación.
 
 \subsubsection{Codificación}
 
-La pantalla \archivo{nutrition} tiene dos vistas que se alternan con un
+La pantalla nutrición tiene dos vistas que se alternan con un
 control segmentado: \emph{Diario} y \emph{Calc. IMC}.
 
-\paragraph{Calculadora de IMC.} \archivo{NutritionController} valida el peso
-y la estatura, calcula el IMC con \archivo{bmiCalculator} y guarda el
-resultado en \archivo{usuarios/\{uid\}/registrosNutricionales}. La
-Tabla~\ref{tab:imc-oms} presenta las categorías utilizadas y el
-Código~\ref{lst:imc} muestra su implementación. El cálculo se realiza en el
-dispositivo; si el guardado falla, el resultado sigue disponible en pantalla.
+\paragraph{Calculadora de IMC.} 
+El usuario ingresa su peso y su estatura. La aplicación valida ambos
+datos, calcula el índice de masa corporal (IMC) en el dispositivo y
+muestra el resultado junto con su categoría. El resultado se guarda
+en el historial nutricional del usuario. Si ocurre un error al
+guardarlo, el resultado sigue visible en pantalla
 
 \begin{table}[H]
 \centering
@@ -1604,7 +1617,7 @@ dispositivo; si el guardado falla, el resultado sigue disponible en pantalla.
 \label{tab:imc-oms}
 \begin{tabular}{|L{3.4cm}|C{3cm}|L{5.4cm}|}
 \hline
-\rowcolor{encabezado} \textbf{Categoría} & \textbf{IMC (kg/m$^2$)} & \textbf{Categoría interna} \\
+\rowcolor{encabezado} \encab{Categoría} & \encab{IMC (kg/m$^2$)} & \encab{Categoría interna} \\
 \hline
 Bajo peso & $< 18.5$ & \archivo{BAJO} \\ \hline
 Normal & $18.5 - 24.9$ & \archivo{NORMALIDAD} \\ \hline
@@ -1630,24 +1643,26 @@ export function clasificarIMC(imc: number): BmiCategory {
 }
 \end{lstlisting}
 
-\paragraph{Diario de alimentación.} La búsqueda utiliza USDA FoodData
-Central. Como la consulta requiere términos en inglés, \archivo{foodTranslator}
-traduce las expresiones conocidas mediante un diccionario y conserva las
-palabras que no encuentra. La función \archivo{buscarAlimentos} consulta
-los registros de tipo \emph{Foundation} y \emph{SR Legacy}, mantiene la clave
-de la API en el servidor y controla el acceso mediante autenticación, App
-Check y límites de consultas.
+\paragraph{Diario de alimentación.} 
+El usuario puede buscar alimentos en español. Para consultar la base
+de datos USDA FoodData Central, la aplicación traduce al inglés los
+términos que reconoce y conserva las demás palabras tal como se
+escribieron. La búsqueda consulta los registros de las categorías
+\emph{Foundation} y \emph{SR Legacy}. El servidor protege la clave de
+acceso al servicio, verifica la sesión del usuario y el origen de la
+solicitud mediante App Check, y limita la frecuencia de las consultas
 
-El usuario indica la cantidad consumida en gramos. A partir de los valores
-por 100~g, \archivo{calcularPorcion} obtiene las calorías y los
-macronutrientes de la porción (Código~\ref{lst:porcion}). El cálculo se
-comparte entre la vista previa y el guardado. Cada ingesta conserva el
-identificador \archivo{fdcId} del alimento consultado.
+Después de seleccionar un alimento, el usuario indica cuántos gramos
+consumió. La aplicación ajusta los valores nutricionales por cada
+100~g a la cantidad indicada y calcula las calorías, las proteínas,
+los carbohidratos y las grasas de la porción. La vista previa y el
+registro guardado utilizan el mismo cálculo. Cada ingesta conserva
+el identificador del alimento en la base de datos de origen.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[node distance=0.4cm, font=\footnotesize,
-  p/.style={caja, text width=2.2cm, minimum height=1.3cm}]
+  p/.style={caja, text width=2.3cm, minimum height=1.3cm}]
   \node[p, fill=green!8] (a) {Texto en español};
   \node[p, right=of a] (b) {Traducción a inglés};
   \node[p, right=of b] (c) {Función {\scriptsize\texttt{buscarAlimentos}} y búsqueda en USDA (por 100~g)};
@@ -1674,16 +1689,22 @@ export function calcularPorcion(
 }
 \end{lstlisting}
 
-\paragraph{Resumen diario.} El diario muestra las ingestas de la fecha local,
-sus calorías y macronutrientes acumulados y la opción de eliminar registros.
-Los indicadores comparan los totales con las metas calculadas a partir del
-perfil mediante \archivo{calcularMetasNutricionales}
-(Tabla~\ref{tab:reglas-metas}). La función aplica la ecuación de Mifflin-St Jeor,
-un factor de actividad y un ajuste por objetivo. Se mantienen los mínimos
-calóricos implementados: 1500, 1200 y 1350~kcal según la categoría del perfil.
-Si faltan peso, estatura o edad, se usan metas de referencia de 2000~kcal,
-150~g de proteínas, 200~g de carbohidratos y 65~g de grasas.
-Estas estimaciones tienen el alcance orientativo definido para el sistema.
+\paragraph{Resumen diario.} 
+El diario muestra los alimentos registrados durante el día, según la
+fecha local del dispositivo. El usuario puede eliminar registros y
+consultar los totales de calorías, proteínas, carbohidratos y grasas.
+La aplicación compara estos totales con las metas diarias calculadas
+a partir del perfil.
+
+Para estimar la meta de calorías, la aplicación utiliza la ecuación de
+Mifflin-St Jeor y ajusta el resultado según el nivel de actividad física
+y el objetivo del usuario. Según la categoría del perfil, aplica un
+mínimo de 1500, 1200 o 1350~kcal al día.
+
+Si falta el peso, la estatura o la edad, la aplicación usa metas
+diarias de referencia de 2000~kcal, 150~g de proteínas, 200~g de
+carbohidratos y 65~g de grasas. Las metas sirven como guía para
+interpretar el consumo diario.
 
 \begin{table}[H]
 \centering
@@ -1692,7 +1713,7 @@ Estas estimaciones tienen el alcance orientativo definido para el sistema.
 \small
 \begin{tabularx}{\textwidth}{|L{4.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Elemento} & \textbf{Regla} \\
+\rowcolor{encabezado} \encab{Elemento} & \encab{Regla} \\
 \hline
 Tasa metabólica basal & $10\,p + 6{,}25\,a - 5\,e + c$, con $p$ en kg, $a$ en
 cm, $e$ en años y $c = 5$ (hombre), $-161$ (mujer) o $-78$ (otro o sin
@@ -1738,13 +1759,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de progreso fí
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-11 & CoachApp & Por completar \\
+11 & CoachApp & 40 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de progreso físico}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 26/06/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1805,6 +1826,7 @@ marcados, una barra de avance y el conteo de días completados, y el botón
 (Figura~\ref{fig:cap-progreso-entrenos}).
 
 \captura{progreso-rutinas}{Pantalla de seguimiento de entrenamientos}{fig:cap-progreso-entrenos}
+\fuente{Elaboración propia.}
 
 A continuación, se describe la \emph{Story Card} de la pantalla de seguimiento de entrenamientos:
 
@@ -1816,13 +1838,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de seguimiento 
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-12 & CoachApp & Por completar \\
+12 & CoachApp & 20 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de seguimiento de entrenamientos}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 03/07/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1848,7 +1870,7 @@ Desmarcar un día completado y comprobar que su registro se elimina.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Medio \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1864,19 +1886,19 @@ Marcar el mismo día dos veces no duplica el registro.
 
 \subsubsection{Reporte de progreso en PDF}
 
-Desde la sección de progreso, el usuario puede generar un reporte personalizado
-en PDF. Elige el período (7, 30, 90 días o todo el historial); la aplicación
-reúne los datos, construye el documento con el perfil, el peso y el IMC, los
-entrenamientos y la alimentación, y abre la hoja de compartir del sistema para
-guardarlo o enviarlo (Figura~\ref{fig:reporte-pdf}).
+Desde la sección de progreso, el usuario puede generar un reporte
+personalizado en PDF con los datos de los últimos 7, 30 o 90 días,
+o de todo su historial. El documento incluye los datos del perfil
+y un resumen del peso, el IMC, los entrenamientos y la alimentación
+del período seleccionado. Una vez generado el PDF, la aplicación
+muestra las opciones del dispositivo para guardarlo o compartirlo.
 
 \begin{figure}[H]
     \centering
     \fbox{\includegraphics[height=0.36\textheight,keepaspectratio]{figuras/reporte-progreso-pdf.png}}
     \caption{Reporte de progreso físico en PDF generado en el dispositivo de prueba}
     \label{fig:reporte-pdf}
-    \fuente{Elaboración propia. Captura de pantalla del reporte generado por la
-    aplicación en el Infinix HOT 50 Pro+ (3 de noviembre de 2026).}
+    \fuente{Elaboración propia}
 \end{figure}
 
 A continuación, se describe la \emph{Story Card} del reporte de progreso en PDF:
@@ -1889,13 +1911,13 @@ A continuación, se describe la \emph{Story Card} del reporte de progreso en PDF
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-13 & CoachApp & Por completar \\
+13 & CoachApp & 15 horas\\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Reporte de progreso en PDF}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 08/07/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1917,7 +1939,7 @@ alimentación, y que se abre la hoja de compartir del sistema.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Alto \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1942,6 +1964,7 @@ máquina} abre el escáner para identificar una máquina con la cámara
 (Figura~\ref{fig:cap-inicio}).
 
 \captura{inicio}{Pantalla de inicio}{fig:cap-inicio}
+\fuente{Elaboración propia.}
 
 A continuación, se describe la \emph{Story Card} de la pantalla de inicio:
 
@@ -1953,13 +1976,13 @@ A continuación, se describe la \emph{Story Card} de la pantalla de inicio:
 \begin{tabularx}{\textwidth}{|Y|Y|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Story Card} & \textbf{Nombre del proyecto} & \textbf{Estimación} \\
+\encab{Story Card} & \encab{Nombre del proyecto} & \encab{Estimación} \\
 \hline
-14 & CoachApp & Por completar \\
+14 & CoachApp & 6 horas \\
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Nombre.} Pantalla de inicio}
-& \textbf{Fecha.} Por completar \\
+& \textbf{Fecha.} 10/07/2026 \\
 \hline
 
 \multicolumn{3}{|l|}{\textbf{Descripción}} \\
@@ -1979,7 +2002,7 @@ ejercicios y días por semana, y el número real de registros de peso.
 \hline
 
 \multicolumn{2}{|l|}{\textbf{Excepciones}}
-& \textbf{Riesgo.} Por evaluar \\
+& \textbf{Riesgo.} Medio \\
 \hline
 
 \multicolumn{3}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{%
@@ -1995,35 +2018,30 @@ Sin excepciones definidas.
 
 \subsubsection{Codificación}
 
-\paragraph{Registro del progreso.} \archivo{ProgressController} valida el
-peso (entre 10 y 500~kg), la estatura opcional y unas notas de hasta 500
-caracteres; si hay estatura, calcula el IMC reutilizando
-\archivo{bmiCalculator}, y guarda el registro en
-\archivo{usuarios/\{uid\}/progresoFisico}. Para evitar que el usuario
-reescriba su estatura, la pantalla la precarga desde el perfil.
+\paragraph{Registro del progreso.} El usuario puede registrar su peso, indicar su estatura y añadir notas.
+La aplicación admite pesos entre 10 y 500~kg y notas de hasta 500
+caracteres. La estatura es opcional y, si ya está guardada en el perfil,
+se carga automáticamente. Cuando se dispone de este dato, la aplicación
+calcula el índice de masa corporal (IMC) y lo guarda junto con la medición.
 
-\paragraph{Visualización del progreso.} La vista \emph{Cuerpo} presenta los
-últimos ocho registros en un gráfico de peso o IMC, la variación respecto al
-primer registro, la categoría de IMC actual y el historial de mediciones.
-Estos indicadores se calculan a partir de los registros observados en tiempo
-real, sin crear una colección adicional de reportes.
+\paragraph{Visualización del progreso.} En la sección \emph{Cuerpo} , el usuario puede consultar un gráfico de peso
+o IMC con los ocho registros más recientes. La vista también muestra la
+variación respecto a la primera medición, la categoría del IMC actual y
+el historial de mediciones. Los indicadores se actualizan en tiempo real
+a partir de los registros guardados, sin necesidad de almacenar reportes
+por separado.
 
-\paragraph{Reporte personalizado en PDF.} El usuario puede generar un reporte
-de 7, 30 o 90 días, o de todo su historial. \archivo{ReportsController}
-reúne los datos; \archivo{progressReport.ts} calcula el resumen y construye
-el HTML; y \archivo{pdfService.ts} genera y comparte el PDF mediante
-\archivo{expo-print} y \archivo{expo-sharing}. El documento incluye perfil,
-peso e IMC, entrenamientos y alimentación
-(Figura~\ref{fig:reporte-pdf}). La comprobación en el dispositivo de prueba se
-documenta en la sección~\ref{sec:des-pruebas}.
+\paragraph{Reporte personalizado en PDF.} El usuario puede generar y compartir un reporte en PDF de los últimos
+7, 30 o 90 días, o de todo su historial. El documento incluye los datos
+del perfil y un resumen del peso, el IMC, los entrenamientos y la
+alimentación. 
 
-\paragraph{Seguimiento de entrenamientos.} El usuario marca los días
-completados de su rutina. \archivo{WorkoutsController} registra cada
-entrenamiento con la fecha local como identificador, lo que evita duplicar
-el registro del mismo día. A partir de esas fechas se calculan la racha,
-los días entrenados en la semana y el total acumulado. La racha se cuenta
-desde ayer si el entrenamiento de hoy aún no se ha completado, para mantenerla
-vigente durante el día (Código~\ref{lst:racha}).
+\paragraph{Seguimiento de entrenamientos.} El usuario puede marcar los días en que completó su rutina. La aplicación
+utiliza la fecha local para guardar un único registro por día. A partir
+de estas fechas, calcula la racha de días consecutivos, la cantidad de
+días entrenados en la semana y el total acumulado. Si el usuario aún no
+ha completado el entrenamiento de hoy, la racha se calcula desde ayer
+para que siga vigente durante el día.
 
 \begin{lstlisting}[language=TypeScript, caption={Cálculo de la racha de entrenamientos}, label={lst:racha}]
 export function calcularRacha(

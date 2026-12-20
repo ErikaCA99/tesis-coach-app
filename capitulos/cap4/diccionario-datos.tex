@@ -18,11 +18,12 @@ las entidades de \archivo{models/entities/}. Los campos \archivo{creadoEn} y
 servidor.
 
 \begin{table}[H]
+\noindent\textbf{Colección: \archivo{usuarios}}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.0cm}|L{1.8cm}|C{1.1cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Oblig.} & \textbf{Descripción y restricción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Oblig.} & \encab{Descripción y restricción} \\
 \hline
 \archivo{nombre} & string & Sí & Nombre del usuario, de 1 a 100 caracteres. \\ \hline
 \archivo{apellidos} & string & No & Hasta 100 caracteres. \\ \hline
@@ -41,15 +42,16 @@ servidor.
 \end{tabularx}
 \caption{Documento \texttt{usuarios/\{uid\}} (el identificador es el \emph{uid} de Firebase Authentication)}
 \label{tab:dd-usuarios}
-\fuente{Elaboración propia, con base en \archivo{firestore.rules} y \archivo{models/entities/User.ts}.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Subcolección: \archivo{rutinas} (\archivo{usuarios/\{uid\}/rutinas})}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.0cm}|L{1.9cm}|C{1.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Oblig.} & \textbf{Descripción y restricción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Oblig.} & \encab{Descripción y restricción} \\
 \hline
 \archivo{nombre} & string & Sí & Nombre de la rutina. \\ \hline
 \archivo{tipo} & string & Sí & \archivo{ia} (generada por el sistema) o \archivo{personalizada}. \\ \hline
@@ -70,11 +72,12 @@ servidor.
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Subcolección: \archivo{rutinas}, campo \archivo{planSemanal}}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.4cm}|L{2.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Descripción} \\
 \hline
 \archivo{dia} & int & Día del plan, de 1 a 7. \\ \hline
 \archivo{enfoque} & string & Grupos musculares del día (por ejemplo, <<Pecho, hombros y brazos>>). \\ \hline
@@ -90,15 +93,16 @@ servidor.
 \end{tabularx}
 \caption{Estructura del arreglo \texttt{planSemanal} dentro de una rutina}
 \label{tab:dd-plan}
-\fuente{Elaboración propia, con base en \archivo{models/entities/Routine.ts}.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Subcolección: \archivo{registrosNutricionales} (\archivo{usuarios/\{uid\}/registrosNutricionales})}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.0cm}|L{1.7cm}|L{1.9cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Documento} & \textbf{Descripción y restricción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Documento} & \encab{Descripción y restricción} \\
 \hline
 \archivo{usuarioId} & string & Ambos & Propietario; igual al \emph{uid} de la ruta. \\ \hline
 \archivo{weight} & number & IMC & Peso en kg, entre 10 y 500. \\ \hline
@@ -115,15 +119,16 @@ servidor.
 \end{tabularx}
 \caption{Documento \texttt{usuarios/\{uid\}/registrosNutricionales/\{id\}}}
 \label{tab:dd-nutricion}
-\fuente{Elaboración propia, con base en \archivo{firestore.rules} y \archivo{models/entities/NutritionRecord.ts}. Cada documento es una medición de IMC o una ingesta, nunca ambas.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Subcolección: \archivo{progresoFisico} (\archivo{usuarios/\{uid\}/progresoFisico})}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.0cm}|L{1.9cm}|C{1.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Oblig.} & \textbf{Descripción y restricción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Oblig.} & \encab{Descripción y restricción} \\
 \hline
 \archivo{usuarioId} & string & Sí & Propietario; igual al \emph{uid} de la ruta. \\ \hline
 \archivo{peso} & number & Sí & Peso corporal en kg, entre 10 y 500. \\ \hline
@@ -135,15 +140,16 @@ servidor.
 \end{tabularx}
 \caption{Documento \texttt{usuarios/\{uid\}/progresoFisico/\{id\}}}
 \label{tab:dd-progreso}
-\fuente{Elaboración propia, con base en \archivo{models/entities/PhysicalProgress.ts}.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Subcolección: \archivo{entrenamientos} (\archivo{usuarios/\{uid\}/entrenamientos})}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{3.0cm}|L{1.9cm}|C{1.2cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Oblig.} & \textbf{Descripción y restricción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Oblig.} & \encab{Descripción y restricción} \\
 \hline
 \archivo{usuarioId} & string & Sí & Propietario; igual al \emph{uid} de la ruta. \\ \hline
 \archivo{rutinaId} & string & Sí & Rutina a la que pertenece el día; debe existir. \\ \hline
@@ -154,15 +160,16 @@ servidor.
 \end{tabularx}
 \caption{Documento \texttt{usuarios/\{uid\}/entrenamientos/\{AAAA-MM-DD\}}}
 \label{tab:dd-entrenamientos}
-\fuente{Elaboración propia, con base en \archivo{models/entities/Workout.ts}.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Colección: \archivo{maquinas}}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{4.3cm}|L{2.3cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Campo} & \textbf{Tipo} & \textbf{Descripción} \\
+\rowcolor{encabezado} \encab{Campo} & \encab{Tipo} & \encab{Descripción} \\
 \hline
 \archivo{nombre}, \archivo{categoria} & string & Nombre de la máquina y su categoría. \\ \hline
 \archivo{tipo} & string & \archivo{maquina}, \archivo{polea}, \archivo{banco-rack} o \archivo{cardio}. \\ \hline
@@ -181,15 +188,16 @@ servidor.
 \end{tabularx}
 \caption{Documento \texttt{maquinas/\{id\}} del catálogo (el identificador es la clase que predice el detector)}
 \label{tab:dd-maquinas}
-\fuente{Elaboración propia, con base en \archivo{models/entities/Machine.ts}. El catálogo lo carga un \emph{script} con el SDK Admin; la aplicación solo lo lee.}
+\fuente{Elaboración propia}
 \end{table}
 
 \begin{table}[H]
+\noindent\textbf{Permisos de acceso a las colecciones}\par\medskip
 \centering
 \small
 \begin{tabularx}{\textwidth}{|L{4.4cm}|L{2.7cm}|L{2.7cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Colección} & \textbf{Lectura} & \textbf{Escritura} & \textbf{Observación} \\
+\rowcolor{encabezado} \encab{Colección} & \encab{Lectura} & \encab{Escritura} & \encab{Observación} \\
 \hline
 \archivo{usuarios/\{uid\}} & Solo el propietario & Solo el propietario & El correo no se puede cambiar. \\ \hline
 \archivo{rutinas} & Solo el propietario & Solo el servidor & Función \archivo{guardarRutina}. \\ \hline
@@ -200,5 +208,5 @@ servidor.
 \end{tabularx}
 \caption{Permisos de acceso por colección}
 \label{tab:dd-permisos}
-\fuente{Elaboración propia, con base en \archivo{firestore.rules}.}
+\fuente{Elaboración propia}
 \end{table}

@@ -65,11 +65,11 @@ para preparar el entorno de desarrollo de aplicaciones para Android.
 
     \item \textbf{Configuraciones técnicas.}
     \begin{itemize}
-        \item Generación de APK mediante EAS Build para distribución en Android[cite: 2].
+        \item Generación de APK mediante EAS Build para distribución en Android.
         \item Activación de permisos de cámara.
-        \item Configuración de reglas de seguridad para control de acceso a Cloud Firestore y Cloud Storage[cite: 2, 7].
-        \item Definición de perfiles de compilación (\emph{development}, \emph{preview} y \emph{production}) en \archivo{eas.json} para automatizar el empaquetado en la nube[cite: 3].
-        \item Uso opcional de funciones de servidor para procesar validaciones y tareas en la nube mediante Firebase[cite: 7].
+        \item Configuración de reglas de seguridad para control de acceso a Cloud Firestore y Cloud Storage.
+        \item Definición de perfiles de compilación (\emph{development}, \emph{preview} y \emph{production}) en \archivo{eas.json} para automatizar el empaquetado en la nube.
+        \item Uso opcional de funciones de servidor para procesar validaciones y tareas en la nube mediante Firebase.
     \end{itemize}
 \end{itemize}
 
@@ -87,13 +87,13 @@ previas que se detallan a continuación:
 \begin{longtable}{|L{1.3cm}|L{3.3cm}|L{9cm}|}
 \hline
 \rowcolor{encabezado}
-\textbf{Código} & \textbf{Proceso} & \textbf{Pre-requisitos} \\
+\encab{Código} & \encab{Proceso} & \encab{Prerrequisitos} \\
 \hline
 \endfirsthead
 
 \hline
 \rowcolor{encabezado}
-\textbf{Código} & \textbf{Proceso} & \textbf{Pre-requisitos} \\
+\encab{Código} & \encab{Proceso} & \encab{Prerrequisitos} \\
 \hline
 \endhead
 
@@ -222,16 +222,11 @@ P11 & Acceso a la aplicación &
 
 \subsubsection{Planificación de las fases}
 
-La funcionalidad se distribuyó en seis iteraciones de producción
-(Tabla~\ref{tab:plan-iteraciones}), ordenadas de modo que cada una se apoye en
-las anteriores: primero la identidad del usuario, luego el catálogo, que
-alimenta al escáner y a las rutinas, y finalmente los módulos de seguimiento.
-
-\subsubsection{Planificación de las fases}
-
-El desarrollo se organizó según las fases de Mobile-D. La
-Tabla~\ref{tab:plan-iteraciones} resume las actividades de cada fase y
-la secuencia de las seis iteraciones de producción.
+El desarrollo se organizó según las fases de Mobile-D. La funcionalidad se
+distribuyó en seis iteraciones de producción (Tabla~\ref{tab:plan-iteraciones}),
+ordenadas de modo que cada una se apoye en las anteriores: primero la identidad
+del usuario, luego el catálogo, que alimenta al escáner y a las rutinas, y
+finalmente los módulos de seguimiento.
 
 \begin{table}[H]
 \centering
@@ -242,7 +237,7 @@ la secuencia de las seis iteraciones de producción.
 \begin{tabularx}{\textwidth}{|L{2.8cm}|C{2.2cm}|Y|}
 \hline
 \rowcolor{encabezado}
-\textbf{Fase} & \textbf{Iteración} & \textbf{Descripción} \\
+\encab{Fase} & \encab{Iteración} & \encab{Descripción} \\
 \hline
 
 \textbf{Exploración} & Iteración 1 &
@@ -294,6 +289,7 @@ de Cloud Functions.
 
 \begin{figure}[H]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[font=\small,
   lay/.style={rectangle, draw=black!60, fill=#1, minimum width=8.6cm,
     minimum height=1.25cm, align=left, text width=8.3cm, font=\footnotesize},
@@ -329,7 +325,7 @@ de Cloud Functions.
   \draw[flecha, <->] (cf) -- node[right, font=\tiny]{USDA} (wg);
   \draw[flecha, <->] (cf.east) -- ++(0.5,0) |- node[right, pos=0.2, font=\tiny]{imagen} (ul.east);
   \draw[flecha, <->] (cli.east |- wg) -- node[above, font=\tiny]{wger} (wg);
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Arquitectura cliente--servidor y capas del cliente}
 \label{fig:arquitectura}
 \fuente{Elaboración propia.}
@@ -340,7 +336,7 @@ de Cloud Functions.
 \small
 \begin{tabularx}{\textwidth}{|L{3.4cm}|L{2.6cm}|Y|}
 \hline
-\rowcolor{encabezado} \textbf{Capa conceptual} & \textbf{Capa MVC} & \textbf{Implementación} \\
+\rowcolor{encabezado} \encab{Capa conceptual} & \encab{Capa MVC} & \encab{Implementación} \\
 \hline
 Presentación & Vista & Pantallas y componentes de \archivo{app/} y
 \archivo{components/}. \\ \hline
@@ -471,11 +467,13 @@ A continuación el esquema diseñado para la base de datos del sistema.
   {\texttt{maquinas/\{id\}}
     \nodepart{second}
     nombre, categoria, tipo, descripcion, orden\\
-    musculosPrincipales[\,], musculosSecundarios[\,]\\
+    musculosPrincipales[\,]\\
+    musculosSecundarios[\,]\\
     instrucciones[\,], erroresComunes[\,]\\
     prevencionLesiones[\,]\\
     imagenPrincipal, gifPrincipal\\
-    variantes[\,], ejercicios[\,], ejerciciosGif[\,]
+    variantes[\,], ejercicios[\,]\\
+    ejerciciosGif[\,]
   };
 
 \end{tikzpicture}
@@ -505,8 +503,8 @@ de las operaciones que se ejecutan en el servidor.
         de máquinas y ejercicios, y reservar su modificación para
         operaciones autorizadas.
         \item Impedir que la aplicación cree rutinas directamente en
-        Firestore. La función \archivo{guardarRutina} verifica la identidad
-        del usuario y valida los datos antes de guardarlos.
+        Firestore. Para ello, la función \archivo{guardarRutina} verifica la
+        identidad del usuario y valida los datos antes de guardarlos.
     \end{itemize}
 
     \item \textbf{Almacenamiento de archivos.} Las reglas de Cloud Storage
@@ -532,7 +530,7 @@ referenciales. Para entrenar el reconocedor de máquinas se utilizaron imágenes
 de catálogos y fotografías tomadas en distintos gimnasios del departamento
 de Cochabamba.
 
-Con el modo de reconocimiento de maquinas en la nube activado, la fotografía que toma el
+Con el modo de reconocimiento de máquinas en la nube activado, la fotografía que toma el
 escáner sale del teléfono: viaja a la Cloud Function y de ahí al \emph{endpoint}
 de Ultralytics, que la procesa para devolver las detecciones. La aplicación no
 guarda esas fotografías ni las poses de ARCore en Firestore, y la imagen
