@@ -70,7 +70,8 @@ Las imágenes originales no se han retocado. La fotografía de poleas se orienta
 - Fuente: [Lat Pull down Machine.jpg](https://commons.wikimedia.org/wiki/File:Lat_Pull_down_Machine.jpg).
 - Licencia: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Archivo original: https://upload.wikimedia.org/wikipedia/commons/b/b1/Lat_Pull_down_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original
-- Modificaciones: ninguna.
+
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe2aXXc91CeZ85Dm-iIkP1G8gN1E1lRR_O4W_fLIHsBa1epJl8gIaDRdW8&s=10
 
 ## pesos-libres.jpg
 
