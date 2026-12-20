@@ -84,3 +84,73 @@
     \label{#8}
     \fuente{Elaboración propia.}
   \end{figure}}
+
+% Cinco capturas (tres arriba y dos abajo)
+%   \capturacinco{arch1}{sub1}{arch2}{sub2}{arch3}{sub3}{arch4}{sub4}{arch5}{sub5}{Leyenda}{etiqueta}
+\newcommand{\capturacinco}[9]{%
+  \def\capcincoA{#1}\def\capcincoB{#2}\def\capcincoC{#3}%
+  \def\capcincoD{#4}\def\capcincoE{#5}\def\capcincoF{#6}%
+  \def\capcincoG{#7}\def\capcincoH{#8}\def\capcincoI{#9}%
+  \capturacincocont}
+\newcommand{\capturacincocont}[3]{%
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.31\textwidth}\centering
+      \incluircaptura{\capcincoA}{0.26\textheight}\\[4pt]{\small (a) \capcincoB}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}\centering
+      \incluircaptura{\capcincoC}{0.26\textheight}\\[4pt]{\small (b) \capcincoD}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}\centering
+      \incluircaptura{\capcincoE}{0.26\textheight}\\[4pt]{\small (c) \capcincoF}
+    \end{minipage}\\[8pt]
+    \begin{minipage}[t]{0.31\textwidth}\centering
+      \incluircaptura{\capcincoG}{0.26\textheight}\\[4pt]{\small (d) \capcincoH}
+    \end{minipage}\hspace{0.06\textwidth}%
+    \begin{minipage}[t]{0.31\textwidth}\centering
+      \incluircaptura{\capcincoI}{0.26\textheight}\\[4pt]{\small (e) #1}
+    \end{minipage}
+    \caption{#2}
+    \label{#3}
+    \fuente{Elaboración propia.}
+  \end{figure}}
+
+% ---------------------------------------------------------------------
+% Capturas del manual de usuario con elementos numerados (Anexo A)
+%   \capturamanual{archivo}{alto}{x1/y1/x2/y2/n, x1/y1/x2/y2/n, ...}
+% Las coordenadas son fracciones (0 a 1) del ancho y del alto de la imagen,
+% medidas desde la esquina SUPERIOR izquierda; n es el número del recuadro.
+% La explicación de cada número va después, en el entorno {marcas}.
+% ---------------------------------------------------------------------
+\definecolor{marcamanual}{HTML}{D7261E}
+\tikzset{
+  recuadromanual/.style={draw=marcamanual, line width=1.1pt, rounded corners=1.5pt},
+  numeromanual/.style={fill=marcamanual, text=white, font=\bfseries\scriptsize,
+    inner sep=0pt, minimum size=11pt, rounded corners=1.5pt},
+}
+\DeclareRobustCommand{\marcanumero}[1]{%
+  \tikz[baseline=(m.base)]\node[numeromanual] (m) {#1};}
+
+\newcommand{\imagencapturamanual}[2]{%
+  \IfFileExists{figuras/capturas/#1.png}%
+    {\includegraphics[height=#2]{figuras/capturas/#1.png}}%
+    {\includegraphics[height=#2]{figuras/capturas/#1.jpg}}}
+
+\newsavebox{\cajacapturamanual}
+\newcommand{\capturamanual}[3]{%
+  \sbox{\cajacapturamanual}{%
+    \begin{tikzpicture}
+      \node[anchor=south west, inner sep=0pt] (cm) {\imagencapturamanual{#1}{#2}};
+      \begin{scope}[x={(cm.south east)}, y={(cm.north west)}]
+        \foreach \xa/\ya/\xb/\yb/\num in {#3}{%
+          \draw[recuadromanual] (\xa,{1-\ya}) rectangle (\xb,{1-\yb});
+          \node[numeromanual] at (\xa,{1-\ya}) {\num};
+        }
+      \end{scope}
+    \end{tikzpicture}}%
+  \par\begin{center}\marcotelefono{\usebox{\cajacapturamanual}}\end{center}}
+
+% Lista con la explicación de cada número de la captura
+\newlist{marcas}{enumerate}{1}
+\setlist[marcas]{label=\marcanumero{\arabic*}, leftmargin=2.2em,
+  labelsep=0.6em, itemsep=2pt, topsep=4pt}

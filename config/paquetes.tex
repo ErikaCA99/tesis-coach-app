@@ -52,7 +52,9 @@
 \usepackage{makecell}
 \renewcommand{\arraystretch}{1.25}
 % Tablas con cuadrícula: bordes en todas las celdas y encabezado sombreado
-\definecolor{encabezado}{gray}{0.88}
+\definecolor{encabezado}{HTML}{32A685}
+% Texto de las celdas del encabezado: blanco y en negrita
+\newcommand{\encab}[1]{\textcolor{white}{\textbf{#1}}}
 \setlength{\arrayrulewidth}{0.5pt}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
@@ -136,10 +138,9 @@
 
 % ---------- Hipervínculos ----------
 \usepackage[hyphens]{url}
-\usepackage{hyperref}
+\usepackage[pdfpagelabels=true]{hyperref}
 \hypersetup{
   plainpages=false,
-  pdfpagelabels=true,
   colorlinks=true,
   linkcolor=black,
   urlcolor=black,
@@ -216,14 +217,34 @@
 
 % ---------- Ancho de números en los índices ----------
 \usepackage{tocloft}
+% 1. Evitar desbordes en el margen derecho
+\cftsetpnumwidth{2.2em}
+\cftsetrmarg{3em}
+% 2. Jerarquía visual: capítulos en negrita + espacio limpio entre niveles
 \renewcommand{\cftchapfont}{\bfseries}
 \renewcommand{\cftchappagefont}{\bfseries}
-\setlength{\cftchapnumwidth}{2.6em}
-\setlength{\cftsecnumwidth}{2.6em}
-\setlength{\cftsubsecnumwidth}{3.4em}
+\setlength{\cftbeforechapskip}{10pt}     % Separación clara antes de cada Capítulo
+\setlength{\cftbeforesecskip}{3pt}       % Pequeño respiro antes de cada Sección (1.1, 2.7...)
+\setlength{\cftbeforesubsecskip}{0.5pt}  % Subsecciones agrupadas ordenadamente
+
+% 3. Cuadrícula de alineación limpia (secciones alineadas bajo el texto del capítulo)
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftchapnumwidth}{2.2em}
+\setlength{\cftsecindent}{2.2em}         % Empieza justo donde empieza "INTRODUCCIÓN"
+\setlength{\cftsecnumwidth}{2.4em}
+\setlength{\cftsubsecindent}{4.6em}      % Empieza justo donde empieza "Antecedentes"
+\setlength{\cftsubsecnumwidth}{3.2em}
+
 \setlength{\cftfignumwidth}{2.8em}
 \setlength{\cfttabnumwidth}{2.8em}
-% Títulos de los índices: 12 pt, negrilla, centrados, sin salto de página propio
+
+% 4. Puntos guía más sutiles y uniformes (incluye puntos en capítulos)
+\renewcommand{\cftdotsep}{1.5}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftsubsecdotsep}{\cftdotsep}
+
+% 5. Títulos de los índices: 12 pt, negrilla, centrados, sin salto de página propio
 \renewcommand{\cfttoctitlefont}{\hfill\fuentetitulo\bfseries}
 \renewcommand{\cftaftertoctitle}{\hfill}
 \renewcommand{\cftloftitlefont}{\hfill\fuentetitulo\bfseries}
@@ -231,10 +252,9 @@
 \renewcommand{\cftlottitlefont}{\hfill\fuentetitulo\bfseries}
 \renewcommand{\cftafterlottitle}{\hfill}
 \setlength{\cftbeforetoctitleskip}{0pt}
-\setlength{\cftaftertoctitleskip}{6pt}
-\setlength{\cftbeforeloftitleskip}{12pt}
-\setlength{\cftafterloftitleskip}{6pt}
-\setlength{\cftbeforelottitleskip}{12pt}
-\setlength{\cftafterlottitleskip}{6pt}
-\setlength{\cftbeforechapskip}{4pt}
+\setlength{\cftaftertoctitleskip}{10pt}
+\setlength{\cftbeforeloftitleskip}{14pt}
+\setlength{\cftafterloftitleskip}{8pt}
+\setlength{\cftbeforelottitleskip}{14pt}
+\setlength{\cftafterlottitleskip}{8pt}
 \setlength{\emergencystretch}{2em}
