@@ -423,7 +423,7 @@ Las versiones recientes se distribuyen mediante la biblioteca Ultralytics, que
 reúne en un mismo paquete el entrenamiento, la validación y la exportación a
 varios formatos de despliegue (Jocher et~al., 2023). Su código y sus modelos se
 publican con licencia AGPL-3.0 o con una licencia empresarial (Ultralytics,
-s.~f.-c), condición que debe considerarse si el producto se distribuye fuera
+s.~f.-b), condición que debe considerarse si el producto se distribuye fuera
 del ámbito académico (sección~\ref{sec:recomendaciones}). YOLO11, la
 generación con la que se entrenó una primera versión del detector de este proyecto, incorpora los
 bloques C3k2 y un módulo de atención (C2PSA) para extraer mejor las
@@ -435,7 +435,7 @@ suprime la pérdida focal de distribución (DFL) para simplificar la cabeza de
 detección y la exportación, y se entrena con un optimizador híbrido llamado
 MuSGD (Jocher et~al., 2026; Sapkota et~al., 2025). Sus autores reportan una
 inferencia en CPU hasta un 43\,\% más rápida que la de YOLO11 en el tamaño
-nano (Ultralytics, s.~f.-c). La versión final del detector de este trabajo usa YOLO26 en su tamaño mediano (m). Se trata de preimpresiones y de documentación del
+nano (Ultralytics, s.~f.-b). La versión final del detector de este trabajo usa YOLO26 en su tamaño mediano (m). Se trata de preimpresiones y de documentación del
 fabricante, aún sin revisión por pares, de modo que esas cifras se toman como
 referencia y no como un resultado propio.
 
@@ -455,7 +455,7 @@ Platform permite publicarlo como \emph{endpoint} dedicado: un servicio con
 dirección propia, protegido con una clave, que recibe una imagen y devuelve las
 detecciones. En su configuración gratuita escala a cero cuando no se usa, por
 lo que la primera solicitud tras un período inactivo puede tardar hasta
-alrededor de un minuto (Ultralytics, s.~f.-b). Ejecutar el modelo en la nube
+alrededor de un minuto (Ultralytics, s.~f.-a). Ejecutar el modelo en la nube
 permite usar redes más grandes que las que soporta un teléfono, a cambio de
 depender de la conexión, aceptar la latencia de red y enviar la imagen a un
 servicio externo.
@@ -467,7 +467,7 @@ con MediaPipe, calcula ángulos articulares y los compara con umbrales para
 identificar la ejecución de ejercicios; su evaluación es cualitativa. Este
 enfoque verifica \emph{cómo} se ejecuta un movimiento, mientras que el presente
 trabajo reconoce \emph{con qué máquina} se entrena y no estima la pose del
-usuario (capítulo~\ref{cap:resultados}).
+usuario.
 
 \subsection{Modelos de lenguaje Extenso (LLM)}
 
